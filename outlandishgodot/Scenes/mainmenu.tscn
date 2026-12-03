@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ditrm0bnqfdmd"]
+
+[ext_resource type="Texture2D" uid="uid://chairoksjarmv" path="res://Assets/cover.png" id="1_pposm"]
+[ext_resource type="Script" uid="uid://bu3xpk3dxg41j" path="res://Scripts/MainMenuScript.gd" id="1_web8u"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pposm"]
+texture = ExtResource("1_pposm")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0x0mv"]
+bg_color = Color(0.75, 0.75, 0.75, 0.3372549)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgp44"]
+bg_color = Color(0.76862746, 0.76862746, 0.76862746, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Mainmenu" type="Control" unique_id=447463306]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -25.0
+offset_right = 1.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_web8u")
+
+[node name="Panel" type="Panel" parent="." unique_id=1707264865]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 25.0
+offset_right = -1.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pposm")
+
+[node name="Button" type="Button" parent="." unique_id=1700031564]
+layout_mode = 0
+offset_left = 795.0
+offset_top = 408.0
+offset_right = 942.0
+offset_bottom = 456.0
+theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_0x0mv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bgp44")
+text = "new game"
+
+[connection signal="pressed" from="Button" to="." method="_on_start_pressed"]
