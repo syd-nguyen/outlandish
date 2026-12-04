@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://xh384i7wvwng"]
 
+[ext_resource type="Script" uid="uid://blp6tk3fu4xdm" path="res://Scripts/DisputeStage.gd" id="1_4houn"]
 [ext_resource type="Script" uid="uid://b85ieo1usvwx4" path="res://Scenes/objects/card_manager.gd" id="1_bsnqi"]
 [ext_resource type="Script" uid="uid://c77n4nntlkpov" path="res://Scenes/stages/player_hand.gd" id="3_7nqak"]
 [ext_resource type="PackedScene" uid="uid://bx1332xlf0fdj" path="res://Scenes/objects/card_slot.tscn" id="3_peq7i"]
@@ -8,6 +9,7 @@
 [ext_resource type="Script" uid="uid://drxudupdhhwvk" path="res://Scenes/stages/input_manager.gd" id="6_4houn"]
 
 [node name="dispute_main" type="Node2D" unique_id=714230558]
+script = ExtResource("1_4houn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2072241572]
 position = Vector2(947, 528)
@@ -28,3 +30,12 @@ script = ExtResource("5_i427c")
 
 [node name="InputManager" type="Node2D" parent="." unique_id=1293886290]
 script = ExtResource("6_4houn")
+
+[node name="Button" type="Button" parent="." unique_id=1127226471]
+offset_left = 24.0
+offset_top = 917.0
+offset_right = 274.0
+offset_bottom = 1017.0
+text = "retreat"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
