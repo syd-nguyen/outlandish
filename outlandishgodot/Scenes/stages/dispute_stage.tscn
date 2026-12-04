@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://xh384i7wvwng"]
 
+[ext_resource type="Script" uid="uid://b85ieo1usvwx4" path="res://Scenes/objects/card_manager.gd" id="1_bsnqi"]
 [ext_resource type="PackedScene" uid="uid://bdjfsmevjg4yg" path="res://Scenes/objects/card_class.tscn" id="1_lodyy"]
+[ext_resource type="PackedScene" uid="uid://bx1332xlf0fdj" path="res://Scenes/objects/card_slot.tscn" id="3_peq7i"]
 
 [node name="Node2D" type="Node2D" unique_id=714230558]
 
-[node name="Node2D" parent="." unique_id=1307920487 instance=ExtResource("1_lodyy")]
-position = Vector2(-622, -59)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2072241572]
+position = Vector2(580, 320)
+zoom = Vector2(0.95, 0.95)
 
-[node name="Node2D2" parent="." unique_id=1024453203 instance=ExtResource("1_lodyy")]
-position = Vector2(314, -59)
+[node name="CardManager" type="Node2D" parent="." unique_id=1135319353]
+script = ExtResource("1_bsnqi")
+
+[node name="Card" parent="CardManager" unique_id=1024453203 instance=ExtResource("1_lodyy")]
+position = Vector2(732, 532)
+
+[node name="Card2" parent="CardManager" unique_id=1307920487 instance=ExtResource("1_lodyy")]
+position = Vector2(555, 530)
+
+[node name="CardSlot" parent="." unique_id=1954379660 instance=ExtResource("3_peq7i")]
+position = Vector2(244, 222)

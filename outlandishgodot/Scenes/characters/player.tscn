@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cvkl4eb4jh3tn"]
+[gd_scene format=3 uid="uid://cvkl4eb4jh3tn"]
 
 [ext_resource type="Script" uid="uid://djifadyy3hkm4" path="res://Scripts/PlayerScript.gd" id="1_v0iea"]
 [ext_resource type="Texture2D" uid="uid://b47diugvlpect" path="res://Assets/PlayerIdleDraft.png" id="2_cvnsp"]
@@ -9,7 +9,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_cvnsp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -17,12 +17,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(16, 18)
 
-[node name="player" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D" unique_id=265950687]
 script = ExtResource("1_v0iea")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1020547394]
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_6t5aa")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 3)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2047855216]
+position = Vector2(0, 6)
+scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_cvnsp")
