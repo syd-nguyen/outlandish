@@ -55,6 +55,7 @@ func advance_dialog():
 		get_tree().paused = false
 		is_dialog_active = false
 		dialog_box.visible = false
+		get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
 
 		
 		
