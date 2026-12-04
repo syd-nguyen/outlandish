@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://xh384i7wvwng"]
 
 [ext_resource type="Script" uid="uid://b85ieo1usvwx4" path="res://Scenes/objects/card_manager.gd" id="1_bsnqi"]
-[ext_resource type="PackedScene" uid="uid://bdjfsmevjg4yg" path="res://Scenes/objects/card_class.tscn" id="1_lodyy"]
+[ext_resource type="Script" uid="uid://c77n4nntlkpov" path="res://Scenes/stages/player_hand.gd" id="3_7nqak"]
 [ext_resource type="PackedScene" uid="uid://bx1332xlf0fdj" path="res://Scenes/objects/card_slot.tscn" id="3_peq7i"]
+[ext_resource type="PackedScene" uid="uid://6e65l1pjwurq" path="res://Scenes/objects/deck.tscn" id="4_7nqak"]
+[ext_resource type="Script" uid="uid://be50akf3bxwrm" path="res://Scenes/objects/deck.gd" id="5_i427c"]
+[ext_resource type="Script" uid="uid://drxudupdhhwvk" path="res://Scenes/stages/input_manager.gd" id="6_4houn"]
 
-[node name="Node2D" type="Node2D" unique_id=714230558]
+[node name="dispute_main" type="Node2D" unique_id=714230558]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2072241572]
-position = Vector2(580, 320)
+position = Vector2(947, 528)
 zoom = Vector2(0.95, 0.95)
 
 [node name="CardManager" type="Node2D" parent="." unique_id=1135319353]
 script = ExtResource("1_bsnqi")
 
-[node name="Card" parent="CardManager" unique_id=1024453203 instance=ExtResource("1_lodyy")]
-position = Vector2(732, 532)
-
-[node name="Card2" parent="CardManager" unique_id=1307920487 instance=ExtResource("1_lodyy")]
-position = Vector2(555, 530)
-
 [node name="CardSlot" parent="." unique_id=1954379660 instance=ExtResource("3_peq7i")]
 position = Vector2(244, 222)
+
+[node name="PlayerHand" type="Node2D" parent="." unique_id=1967304274]
+script = ExtResource("3_7nqak")
+
+[node name="Deck" parent="." unique_id=1337694112 instance=ExtResource("4_7nqak")]
+position = Vector2(1553, 220)
+script = ExtResource("5_i427c")
+
+[node name="InputManager" type="Node2D" parent="." unique_id=1293886290]
+script = ExtResource("6_4houn")
