@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://xh384i7wvwng"]
 
-[node name="Node2D" type="Node2D"]
+[ext_resource type="PackedScene" uid="uid://bdjfsmevjg4yg" path="res://Scenes/objects/card_class.tscn" id="1_lodyy"]
+
+[node name="Node2D" type="Node2D" unique_id=714230558]
+
+[node name="Node2D" parent="." unique_id=1307920487 instance=ExtResource("1_lodyy")]
+position = Vector2(-622, -59)
+
+[node name="Node2D2" parent="." unique_id=1024453203 instance=ExtResource("1_lodyy")]
+position = Vector2(314, -59)
