@@ -7,6 +7,7 @@
 size = Vector2(160, 260)
 
 [node name="card" type="Node2D" unique_id=1307920487]
+position = Vector2(1553, 220)
 script = ExtResource("1_hvycg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=591332714]
