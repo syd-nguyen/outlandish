@@ -11,7 +11,7 @@ class_name Hand extends Node2D
 
 var hand: Array = []
 var touched: Array = []
-var current_selected_card_index: int = -1
+var current_selected_card_index: int = 0
 
 func add_card(card: Node2D):
 	hand.push_back(card)
@@ -41,11 +41,14 @@ func _update_card_transform(card: Node2D, angle_in_drag: float):
 	card.set_position(get_card_position(angle_in_drag))
 	card.set_rotation(deg_to_rad(angle_in_drag + 90))
 	
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	pass # Replace with function body.
-
-
+func _input(event):
+	if event.is_action_released("right_toggle") and current_selected_card_index < hand.size():
+		current_selected_card_index += 1
+	elif event.is_action_released("left_toggle") and current_selected_card_index > 0:
+		current_selected_card_index -= 1
+	elif event.is_action_released("enter") and current_selected_card_index < hand.size() and current_selected_card_index >= 0 :
+		remove_card(current_selected_card_index)
+	print(current_selected_card_index)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

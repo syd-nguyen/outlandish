@@ -9,8 +9,7 @@ script = ExtResource("1_sgjn1")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=139967970]
 
 [node name="Hand" parent="CanvasLayer" unique_id=296809752 instance=ExtResource("2_4al7a")]
-position = Vector2(711, 1199)
-hand_radius = 720
+position = Vector2(720, 1559)
 angle_limit = 25.0
 max_card_spread_angle = 5.0
 
