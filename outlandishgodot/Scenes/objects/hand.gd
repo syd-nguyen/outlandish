@@ -10,7 +10,6 @@ class_name Hand extends Node2D
 @onready var collision_shape: CollisionShape2D = $DebugShape
 
 var hand: Array = []
-var touched: Array = []
 var current_selected_card_index: int = 0
 
 func add_card(card: Node2D):
@@ -28,17 +27,19 @@ func remove_card(index: int) -> Node2D:
 func reposition_cards():
 	var card_spread = min(angle_limit / hand.size(), max_card_spread_angle)
 	var current_angle = -(card_spread * (hand.size() - 1))/2 - 90
-	for card in hand :
-		_update_card_transform(card, current_angle)
+	for card_index in hand.size():
+		_update_card_transform(hand[card_index], current_angle, card_index)
 		current_angle += card_spread
-
-func get_card_position(angle_in_deg: float) -> Vector2:
+		
+func get_card_position(angle_in_deg: float, index: int) -> Vector2:
 	var x: float = hand_radius * cos(deg_to_rad(angle_in_deg))
 	var y: float = hand_radius * sin(deg_to_rad(angle_in_deg))
+	if index == current_selected_card_index:
+		y -= 50
 	return Vector2(int(x), int(y))
 	
-func _update_card_transform(card: Node2D, angle_in_drag: float):
-	card.set_position(get_card_position(angle_in_drag))
+func _update_card_transform(card: Node2D, angle_in_drag: float, index: int):
+	card.set_position(get_card_position(angle_in_drag, index))
 	card.set_rotation(deg_to_rad(angle_in_drag + 90))
 	
 func _input(event):
@@ -52,12 +53,9 @@ func _input(event):
 	print(current_selected_card_index)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-
-	#tool logic
+func _process(_delta):
+	reposition_cards()
+	# tool logic
 	if (collision_shape.shape as CircleShape2D).radius != hand_radius:
 		(collision_shape.shape as CircleShape2D).set_radius(hand_radius)
-		
-	test_card.set_position(get_card_position(card_angle))
-	test_card.set_rotation(deg_to_rad(card_angle + 90))
 	

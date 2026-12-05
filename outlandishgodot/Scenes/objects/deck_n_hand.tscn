@@ -10,8 +10,6 @@ script = ExtResource("1_sgjn1")
 
 [node name="Hand" parent="CanvasLayer" unique_id=296809752 instance=ExtResource("2_4al7a")]
 position = Vector2(720, 1559)
-angle_limit = 25.0
-max_card_spread_angle = 5.0
 
 [node name="Button" type="Button" parent="." unique_id=1677992995]
 offset_left = 151.0

@@ -8,8 +8,6 @@ radius = 1000.0
 
 [node name="Hand" type="Node2D" unique_id=296809752]
 script = ExtResource("1_rhub5")
-angle_limit = null
-max_card_spread_angle = null
 
 [node name="HugCard" parent="." unique_id=1061483933 instance=ExtResource("2_ygeh8")]
 visible = false
