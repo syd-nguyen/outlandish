@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://cww1rldyxqd57"]
 
 [ext_resource type="Script" uid="uid://d22p80prla6yq" path="res://Scenes/objects/deck_n_hand.gd" id="1_sgjn1"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_4al7a"]
 
 [node name="DeckNHand" type="Node2D" unique_id=384386264]
 script = ExtResource("1_sgjn1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=139967970]
 
-[node name="SpawnPoint" type="Node2D" parent="CanvasLayer" unique_id=842408647]
-position = Vector2(948, 493)
+[node name="Hand" parent="CanvasLayer" unique_id=296809752 instance=ExtResource("2_4al7a")]
+position = Vector2(711, 1199)
+hand_radius = 720
+angle_limit = 25.0
+max_card_spread_angle = 5.0
 
 [node name="Button" type="Button" parent="." unique_id=1677992995]
 offset_left = 151.0
