@@ -47,7 +47,8 @@ func _input(event):
 	elif event.is_action_released("left_toggle") and current_selected_card_index > 0:
 		current_selected_card_index -= 1
 	elif event.is_action_released("enter") and current_selected_card_index < hand.size() and current_selected_card_index >= 0 :
-		remove_card(current_selected_card_index)
+		var removed_card = remove_card(current_selected_card_index)
+		removed_card.queue_free() # prevent memory leaks, remove orphan nodes
 	print(current_selected_card_index)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
