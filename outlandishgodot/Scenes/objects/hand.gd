@@ -38,8 +38,13 @@ func move_current_to_front():
 	hand[current_selected_card_index].z_index = 999
 
 func reset_ordering():
-	for card_index in hand.size():
-		hand[card_index].z_index = card_index
+	if hand.size() != 0:
+		for card_index in hand.size():
+			hand[card_index].z_index = card_index
+		
+func clear():
+	for num_cards in hand.size():
+		remove_card_by_index(0)
 	
 # ---- used only within this script ----
 

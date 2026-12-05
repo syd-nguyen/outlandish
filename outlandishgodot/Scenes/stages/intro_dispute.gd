@@ -53,4 +53,9 @@ func _input(event):
 		current_cards.move_current_to_front()
 	elif event.is_action_released("view"):
 		current_cards.reset_ordering()
+		
+	# clear toplay cards
+	elif event.is_action_pressed("submit"):
+		toplay.clear()
+		print("this ran")
 	
