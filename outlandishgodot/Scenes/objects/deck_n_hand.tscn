@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cww1rldyxqd57"]
+
+[ext_resource type="Script" uid="uid://d22p80prla6yq" path="res://Scenes/objects/deck_n_hand.gd" id="1_sgjn1"]
+
+[node name="DeckNHand" type="Node2D" unique_id=384386264]
+script = ExtResource("1_sgjn1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=139967970]
+
+[node name="SpawnPoint" type="Node2D" parent="CanvasLayer" unique_id=842408647]
+position = Vector2(948, 493)
+
+[node name="Button" type="Button" parent="." unique_id=1677992995]
+offset_left = 151.0
+offset_top = 132.0
+offset_right = 339.0
+offset_bottom = 204.0
+text = "hug card"
+
+[node name="Button2" type="Button" parent="." unique_id=912798198]
+offset_left = 159.0
+offset_top = 220.0
+offset_right = 347.0
+offset_bottom = 292.0
+text = "revise card"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
