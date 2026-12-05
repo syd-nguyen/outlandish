@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cww1rldyxqd57"]
+
+[ext_resource type="Script" uid="uid://d22p80prla6yq" path="res://Scenes/objects/deck_n_hand.gd" id="1_sgjn1"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_4al7a"]
+
+[node name="DeckNHand" type="Node2D" unique_id=384386264]
+script = ExtResource("1_sgjn1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=139967970]
+
+[node name="Hand" parent="CanvasLayer" unique_id=296809752 instance=ExtResource("2_4al7a")]
+
+[node name="Button" type="Button" parent="." unique_id=1677992995]
+offset_right = 188.0
+offset_bottom = 72.0
+text = "create card"
+
+[node name="Button2" type="Button" parent="." unique_id=543744354]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

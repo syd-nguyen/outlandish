@@ -48,12 +48,12 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_pposm")
 
 [node name="Button" type="Button" parent="." unique_id=1700031564]
 layout_mode = 0
-offset_left = 795.0
-offset_top = 408.0
-offset_right = 942.0
-offset_bottom = 456.0
+offset_left = 1318.0
+offset_top = 676.0
+offset_right = 1567.0
+offset_bottom = 731.0
 theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.16, 1)
-theme_override_font_sizes/font_size = 27
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_0x0mv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bgp44")
 text = "new game"

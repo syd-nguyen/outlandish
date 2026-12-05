@@ -1,24 +1,32 @@
-extends Node2D
+@tool
+class_name Card extends Node2D
 
-signal hovered
-signal hovered_off
+signal mouse_entered(card: Card)
+signal mouse_exited(card: Card)
 
-var hand_position
+@export var card_name: String = "Card Name"
+@export var card_dice: Array[int] = [0]
+@export var card_image: Sprite2D
+@export var card_ability: String
+@export var card_trait: String
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	# cards must be a child of cardmanager
-	get_parent().connect_card_signals(self)
+#@onready var cost_lbl: Label = $CostDisplay/CostLbl
+#@onready var name_lbl: Label = $CardName/NameLbl
+#@onready var description_lbl: Label = $CardDescription 
+#@onready var base_sprite: Sprite2D = $BaseCardSprite
 
+func _ready():
+	set_card_values(card_name, card_dice, card_ability, card_trait)
+	
+func set_card_values(_name: String, _dice: Array[int], _ability: String, _trait: String):
+	card_name = _name
+	card_dice = _dice
+	card_ability = _ability
+	card_trait = _trait
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func activate():
 	pass
 
-
-func _on_area_2d_mouse_entered() -> void:
-	emit_signal("hovered", self)
-
-
-func _on_area_2d_mouse_exited() -> void:
-	emit_signal("hovered_off", self)
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
