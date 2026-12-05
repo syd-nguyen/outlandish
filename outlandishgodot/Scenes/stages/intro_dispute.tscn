@@ -14,6 +14,7 @@ offset_bottom = 181.0
 text = "triggers to go through hand
 A to move card between hands
 X to change active hand
+Y to bring current card to front
 "
 
 [node name="Hand" parent="." unique_id=296809752 instance=ExtResource("2_rvfma")]

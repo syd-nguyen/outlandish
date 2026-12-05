@@ -34,6 +34,13 @@ func increment_selection(change: String):
 func set_current(val: bool):
 	is_current = val
 	
+func move_current_to_front():
+	hand[current_selected_card_index].z_index = 999
+
+func reset_ordering():
+	for card_index in hand.size():
+		hand[card_index].z_index = card_index
+	
 # ---- used only within this script ----
 
 func remove_card_by_index(index: int) -> Node2D:

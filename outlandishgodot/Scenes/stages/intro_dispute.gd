@@ -23,14 +23,19 @@ func _ready():
 	non_current_cards.set_current(false)
 	
 func _input(event):
+	
+	# change selected card
 	if event.is_action_released("right_toggle"):
 		current_cards.increment_selection("add")
 	elif event.is_action_released("left_toggle"):
 		current_cards.increment_selection("subtract")
+		
+	# move card between hands
 	elif event.is_action_released("enter"):
 		var tomove = current_cards.remove_card()
 		non_current_cards.add_card(tomove)
-	
+		
+	# change active hand
 	elif event.is_action_pressed("toggle"):
 		if current_cards == hand:
 			current_cards = toplay
@@ -43,12 +48,9 @@ func _input(event):
 			current_cards.set_current(true)
 			toplay.set_current(false)
 			
-		
-		
-		
-	#elif event.is_action_pressed("view") and current_selected_card_index < hand.size() and current_selected_card_index >= 0:
-		#hand[current_selected_card_index].z_index = 999
-	#elif event.is_action_released("view") and hand[current_selected_card_index].z_index == 999:
-		#for card_index in hand.size():
-			#hand[card_index].z_index = card_index
-	#print(current_selected_card_index)
+	# move current card to front
+	elif event.is_action_pressed("view") :
+		current_cards.move_current_to_front()
+	elif event.is_action_released("view"):
+		current_cards.reset_ordering()
+	
