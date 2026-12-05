@@ -20,9 +20,9 @@ func add_card(card: Node2D):
 	add_child(card)
 	reposition_cards()
 	
-func remove_card():
+func remove_card() -> Node2D:
 	var removed_card = remove_card_by_index(current_selected_card_index)
-	removed_card.queue_free() # prevent memory leaks, remove orphan nodes
+	return removed_card
 	
 func increment_selection(change: String):
 	if change == "add" and current_selected_card_index < hand.size():

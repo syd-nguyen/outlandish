@@ -6,10 +6,20 @@
 [node name="IntroDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_rvfma")
 
+[node name="Label" type="Label" parent="." unique_id=43044004]
+offset_left = 23.0
+offset_top = 13.0
+offset_right = 222.0
+offset_bottom = 181.0
+text = "triggers to go through hand
+A to move card between hands
+X to change active hand
+"
+
 [node name="Hand" parent="." unique_id=296809752 instance=ExtResource("2_rvfma")]
-position = Vector2(713, 2577)
+position = Vector2(720, 2700)
 hand_radius = 2000
 
 [node name="ToPlay" parent="." unique_id=964674840 instance=ExtResource("2_rvfma")]
-position = Vector2(1145, 2211)
+position = Vector2(720, 2250)
 hand_radius = 2000
