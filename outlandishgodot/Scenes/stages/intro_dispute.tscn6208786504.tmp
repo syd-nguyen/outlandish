@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://w1yaubjbjpav"]
+
+[ext_resource type="Script" uid="uid://dua6jxh45fnm4" path="res://Scenes/stages/intro_dispute.gd" id="1_rvfma"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_rvfma"]
+
+[node name="IntroDispute" type="Node2D" unique_id=1688112110]
+script = ExtResource("1_rvfma")
+
+[node name="Hand" parent="." unique_id=296809752 instance=ExtResource("2_rvfma")]
+position = Vector2(713, 2577)
+hand_radius = 2000
+
+[node name="ToPlay" parent="." unique_id=964674840 instance=ExtResource("2_rvfma")]
+position = Vector2(1183, 2262)
+hand_radius = 2000

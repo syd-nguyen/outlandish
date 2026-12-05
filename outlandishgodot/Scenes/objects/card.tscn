@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://p6artvtksog0"]
+
+[ext_resource type="Script" uid="uid://dkx2wef1lcm4q" path="res://Scenes/objects/card.gd" id="1_bq4mc"]
+[ext_resource type="Texture2D" uid="uid://cqdfcl4s5e41s" path="res://Assets/Cards/hug.png" id="2_fe7j1"]
+
+[node name="Card" type="Node2D" unique_id=1635921825]
+script = ExtResource("1_bq4mc")
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=1140787937]
+texture = ExtResource("2_fe7j1")

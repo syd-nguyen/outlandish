@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://w1yaubjbjpav"]
+
+[ext_resource type="Script" uid="uid://dua6jxh45fnm4" path="res://Scenes/stages/intro_dispute.gd" id="1_rvfma"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_rvfma"]
+[ext_resource type="Texture2D" uid="uid://b47diugvlpect" path="res://Assets/PlayerIdleDraft.png" id="3_rvfma"]
+
+[node name="IntroDispute" type="Node2D" unique_id=1688112110]
+script = ExtResource("1_rvfma")
+
+[node name="Label" type="Label" parent="." unique_id=43044004]
+offset_left = 23.0
+offset_top = 13.0
+offset_right = 222.0
+offset_bottom = 181.0
+text = "triggers to go through hand
+B to move card between hands
+X to change active hand
+Y to bring current card to front
+A to submit cards to play"
+
+[node name="Hand" parent="." unique_id=296809752 instance=ExtResource("2_rvfma")]
+position = Vector2(720, 2700)
+hand_radius = 2000
+
+[node name="ToPlay" parent="." unique_id=964674840 instance=ExtResource("2_rvfma")]
+position = Vector2(720, 2250)
+hand_radius = 2000
+
+[node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponent" unique_id=220696270]
+position = Vector2(151.00002, 234)
+scale = Vector2(3.965, 3.965)
+texture = ExtResource("3_rvfma")
+
+[node name="ProgressBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
+offset_left = 34.0
+offset_top = 130.0
+offset_right = 275.0
+offset_bottom = 177.0
+value = 50.0
+show_percentage = false
