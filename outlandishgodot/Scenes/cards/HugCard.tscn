@@ -1,14 +1,22 @@
 [gd_scene format=3 uid="uid://bn7ojbilkwrak"]
 
 [ext_resource type="Script" uid="uid://dkx2wef1lcm4q" path="res://Scenes/objects/card.gd" id="1_mic1b"]
+[ext_resource type="Script" uid="uid://c5stdei8i1fmw" path="res://Scenes/cards/hug_card.gd" id="1_t3qd3"]
 [ext_resource type="Texture2D" uid="uid://cqdfcl4s5e41s" path="res://Assets/Cards/hug.png" id="2_t3qd3"]
 
-[node name="HugCard" type="Node2D" unique_id=1061483933]
+[node name="HugCard" type="Node2D" unique_id=1061483933 node_paths=PackedStringArray("card_image")]
+script = ExtResource("1_t3qd3")
+card_dice = Array[int]([10])
+card_dice_dmg = Array[int]([1, 0])
+card_image = NodePath("CardImage")
+card_ability = "none"
+card_trait = "none"
 
 [node name="Card" type="Node2D" parent="." unique_id=1905321585 node_paths=PackedStringArray("card_image")]
 script = ExtResource("1_mic1b")
 card_name = "hug"
 card_dice = Array[int]([10])
+card_dice_check = null
 card_image = NodePath("../CardImage")
 card_ability = "none"
 card_trait = "none"

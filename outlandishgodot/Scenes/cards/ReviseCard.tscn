@@ -9,6 +9,7 @@
 script = ExtResource("1_2wtuy")
 card_name = "hug"
 card_dice = Array[int]([10])
+card_dice_dmg = Array[int]([])
 card_image = NodePath("../CardImage")
 card_ability = "none"
 card_trait = "none"

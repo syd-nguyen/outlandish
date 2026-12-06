@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dua6jxh45fnm4" path="res://Scenes/stages/intro_dispute.gd" id="1_rvfma"]
 [ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_rvfma"]
-[ext_resource type="Texture2D" uid="uid://ddarafrtcr1ia" path="res://Assets/beartall.png" id="3_kn8af"]
-[ext_resource type="Texture2D" uid="uid://cefrc8flss0y2" path="res://Assets/bearsmall.png" id="4_s4yy3"]
+[ext_resource type="Texture2D" uid="uid://ddarafrtcr1ia" path="res://Assets/Characters/beartall.png" id="3_kn8af"]
+[ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/opponent.gd" id="3_s4yy3"]
+[ext_resource type="Texture2D" uid="uid://cefrc8flss0y2" path="res://Assets/Characters/bearsmall.png" id="4_s4yy3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
 animations = [{
@@ -42,13 +43,17 @@ position = Vector2(720, 2250)
 hand_radius = 2000
 
 [node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
+script = ExtResource("3_s4yy3")
+max_health = 10
 
-[node name="ProgressBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
+[node name="HealthBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
 offset_left = 34.0
 offset_top = 130.0
 offset_right = 275.0
 offset_bottom = 177.0
-value = 50.0
+max_value = 10.0
+step = 1.0
+value = 10.0
 show_percentage = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opponent" unique_id=698930018]

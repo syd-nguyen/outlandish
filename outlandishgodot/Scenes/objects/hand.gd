@@ -10,17 +10,17 @@ class_name Hand extends Node2D
 @onready var collision_shape: CollisionShape2D = $DebugShape
 
 var is_current: bool = false
-var hand: Array = []
+var hand: Array[Card] = []
 var current_selected_card_index: int = 0
 
 # ---- called by other scripts ----
 
-func add_card(card: Node2D):
+func add_card(card: Card):
 	hand.push_back(card)
 	add_child(card)
 	reposition_cards()
 	
-func remove_card() -> Node2D:
+func remove_card() -> Card:
 	var removed_card = remove_card_by_index(current_selected_card_index)
 	return removed_card
 	
@@ -42,13 +42,17 @@ func reset_ordering():
 		for card_index in hand.size():
 			hand[card_index].z_index = card_index
 		
-func clear():
+func clear() -> Array[Card]:
+	var removed_cards: Array[Card] = [] 
 	for num_cards in hand.size():
-		remove_card_by_index(0)
+		var removed_card = remove_card_by_index(0)
+		removed_cards.append(removed_card)
+	return removed_cards
+		
 	
 # ---- used only within this script ----
 
-func remove_card_by_index(index: int) -> Node2D:
+func remove_card_by_index(index: int) -> Card:
 	var removing_card = hand[index]
 	hand.remove_at(index)
 	remove_child(removing_card)
