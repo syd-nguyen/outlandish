@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://drmcdk328wukj"]
+
+[ext_resource type="Script" uid="uid://baqc5t8eg5if1" path="res://Scripts/npc_base.gd" id="1_fgnrx"]
+[ext_resource type="Texture2D" uid="uid://dh8t57tac8ewv" path="res://icon.svg" id="1_jrrhn"]
+[ext_resource type="Resource" uid="uid://kgw5dg02ar75" path="res://Data/testNPC.tres" id="2_ljrb7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8bs6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jrrhn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6yt5s"]
+size = Vector2(125, 127)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hlb1k"]
+radius = 190.82977
+
+[node name="NPC" type="CharacterBody2D" unique_id=1395430394 groups=["npcs"]]
+script = ExtResource("1_fgnrx")
+npc_data = ExtResource("2_ljrb7")
+
+[node name="prompt" type="Label" parent="." unique_id=2143721684]
+visible = false
+offset_left = -32.0
+offset_top = -97.0
+offset_right = 33.0
+offset_bottom = -75.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+text = "!"
+horizontal_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=415645481]
+sprite_frames = SubResource("SpriteFrames_8bs6t")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1716122046]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_6yt5s")
+
+[node name="InteractZone" type="Area2D" parent="CollisionShape2D" unique_id=350867586]
+
+[node name="InteractShape" type="CollisionShape2D" parent="CollisionShape2D/InteractZone" unique_id=1059110108]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("CircleShape2D_hlb1k")
