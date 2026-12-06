@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://kgw5dg02ar75"]
+
+[ext_resource type="Script" uid="uid://nsnk76hmf2fl" path="res://Data/npc_data.gd" id="1_7qfy6"]
+[ext_resource type="Texture2D" uid="uid://dh8t57tac8ewv" path="res://icon.svg" id="2_gajnc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gajnc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gajnc")
+}],
+"loop": 1,
+"name": &"idlepractice",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_7qfy6")
+id = "testNPC"
+display_name = "joe"
+sprite_frames = SubResource("SpriteFrames_gajnc")
+dialogue_lines = Array[String](["welcome to the game!"])
+metadata/_custom_type_script = "uid://nsnk76hmf2fl"
