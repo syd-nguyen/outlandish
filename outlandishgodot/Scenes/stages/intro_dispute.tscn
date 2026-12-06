@@ -2,7 +2,22 @@
 
 [ext_resource type="Script" uid="uid://dua6jxh45fnm4" path="res://Scenes/stages/intro_dispute.gd" id="1_rvfma"]
 [ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_rvfma"]
-[ext_resource type="Texture2D" uid="uid://b47diugvlpect" path="res://Assets/PlayerIdleDraft.png" id="3_rvfma"]
+[ext_resource type="Texture2D" uid="uid://ddarafrtcr1ia" path="res://Assets/beartall.png" id="3_kn8af"]
+[ext_resource type="Texture2D" uid="uid://cefrc8flss0y2" path="res://Assets/bearsmall.png" id="4_s4yy3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kn8af")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s4yy3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
 
 [node name="IntroDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_rvfma")
@@ -28,11 +43,6 @@ hand_radius = 2000
 
 [node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
 
-[node name="Sprite2D" type="Sprite2D" parent="Opponent" unique_id=220696270]
-position = Vector2(151.00002, 234)
-scale = Vector2(3.965, 3.965)
-texture = ExtResource("3_rvfma")
-
 [node name="ProgressBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
 offset_left = 34.0
 offset_top = 130.0
@@ -40,3 +50,10 @@ offset_right = 275.0
 offset_bottom = 177.0
 value = 50.0
 show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opponent" unique_id=698930018]
+position = Vector2(149, 261)
+scale = Vector2(0.07324224, 0.07324224)
+sprite_frames = SubResource("SpriteFrames_sxepx")
+frame = 1
+frame_progress = 0.74722075
