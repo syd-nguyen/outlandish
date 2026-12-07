@@ -5,8 +5,6 @@
 
 [node name="Card" type="Node2D" unique_id=1635921825]
 script = ExtResource("1_bq4mc")
-card_dice_check = null
-card_dice_dmg = null
 
 [node name="CardImage" type="Sprite2D" parent="." unique_id=1140787937]
 texture = ExtResource("2_fe7j1")

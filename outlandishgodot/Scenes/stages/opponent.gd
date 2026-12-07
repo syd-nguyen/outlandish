@@ -14,7 +14,6 @@ func update_health_bar():
 	if ($HealthBar as ProgressBar).value != health:
 		($HealthBar as ProgressBar).value = health
 		
-
 func take_dmg(cards) -> int:
 	var total_dmg = 0
 	for card in cards:
@@ -31,5 +30,5 @@ func _ready():
 	reset()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	update_health_bar()

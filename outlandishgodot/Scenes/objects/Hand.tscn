@@ -1,18 +1,12 @@
 [gd_scene format=3 uid="uid://ba0gcbg6n0e8i"]
 
 [ext_resource type="Script" uid="uid://whvfmrk8o03" path="res://Scenes/objects/hand.gd" id="1_rhub5"]
-[ext_resource type="PackedScene" uid="uid://bn7ojbilkwrak" path="res://Scenes/cards/HugCard.tscn" id="2_ygeh8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sxepx"]
 radius = 1000.0
 
 [node name="Hand" type="Node2D" unique_id=296809752]
 script = ExtResource("1_rhub5")
-
-[node name="HugCard" parent="." unique_id=1061483933 instance=ExtResource("2_ygeh8")]
-visible = false
-position = Vector2(0, -1000)
-scale = Vector2(0.315, 0.315)
 
 [node name="DebugShape" type="CollisionShape2D" parent="." unique_id=107553448]
 shape = SubResource("CircleShape2D_sxepx")

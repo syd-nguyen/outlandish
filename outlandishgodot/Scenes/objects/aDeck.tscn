@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c66ccd5ss8v3u"]
+
+[ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="1_vnp28"]
+
+[node name="ADeck" type="Node2D" unique_id=27798992]
+script = ExtResource("1_vnp28")
