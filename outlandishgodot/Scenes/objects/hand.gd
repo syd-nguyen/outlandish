@@ -23,7 +23,7 @@ func remove_card() -> Card:
 	return removed_card
 	
 func increment_selection(change: String):
-	if change == "add" and current_selected_card_index < hand.size():
+	if change == "add" and current_selected_card_index < hand.size() - 1:
 		current_selected_card_index += 1
 	elif change == "subtract" and current_selected_card_index > 0:
 		current_selected_card_index -= 1

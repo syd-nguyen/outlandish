@@ -6,6 +6,7 @@ extends Node2D
 @onready var hand: Hand = $Hand
 @onready var toplay: Hand = $ToPlay
 @onready var opponent: Character = $Opponent
+@onready var player: Character = $Player
 @onready var drawDeck: aDeck = $DrawDeck
 @onready var discardDeck: aDeck = $DiscardDeck
 @onready var current_deck_text: Label = $CurrentDeckText
@@ -26,10 +27,16 @@ func _make_card(scene: PackedScene) -> Card:
 func _ready():
 	toplay.add_card(_make_card(hug_card_scene))
 	toplay.add_card(_make_card(hug_card_scene))
+	toplay.add_card(_make_card(hug_card_scene))
+	toplay.add_card(_make_card(hug_card_scene))
+	toplay.add_card(_make_card(hug_card_scene))
+	toplay.add_card(_make_card(hug_card_scene))
 	hand.add_card(_make_card(hug_card_scene))
 	hand.add_card(_make_card(revise_card_scene))
 	hand.add_card(_make_card(hug_card_scene))
-	hand.add_card(_make_card(revise_card_scene))
+	hand.add_card(_make_card(hug_card_scene))
+	hand.add_card(_make_card(hug_card_scene))
+	hand.add_card(_make_card(hug_card_scene))
 	drawDeck.add_card(_make_card(hug_card_scene))
 	drawDeck.add_card(_make_card(revise_card_scene))
 	drawDeck.add_card(_make_card(hug_card_scene))
@@ -48,21 +55,27 @@ func _ready():
 func is_player_turn() -> bool:
 	return 	game_controller.current_state == GameController.GameState.PLAYER_TURN
 
+func is_enemy_turn() -> bool:
+	return 	game_controller.current_state == GameController.GameState.ENEMY_TURN
+
 func _input(event):
 	
 	# change selected card
 	if event.is_action_released("right_toggle") and is_player_turn():
-		if current_cards.is_not_empty():
+		if current_cards.is_not_empty() and current_cards != drawDeck:
 			current_cards.increment_selection("add")
 	elif event.is_action_released("left_toggle") and is_player_turn():
-		if current_cards.is_not_empty():
+		if current_cards.is_not_empty() and current_cards != drawDeck:
 			current_cards.increment_selection("subtract")
 		
 	# move card between hands with A
 	elif event.is_action_released("enter") and is_player_turn():
-		if current_cards == drawDeck and current_cards.deck.size() != 0:
-			var tomove = drawDeck.remove_card()
-			hand.add_card(tomove)
+		if current_cards == drawDeck:
+			if current_cards.deck.size() != 0:
+				var tomove = drawDeck.remove_card()
+				hand.add_card(tomove)
+			else:
+				pass
 		elif current_cards == hand and current_cards.hand.size() != 0:
 			var tomove = hand.remove_card()
 			toplay.add_card(tomove)
@@ -79,7 +92,7 @@ func _input(event):
 		non_current_cards_2 = was_current
 		current_cards.set_current(true)
 		non_current_cards.set_current(false)
-		non_current_cards.set_current(false)
+		non_current_cards_2.set_current(false)
 			
 	# move current card to front with Y
 	elif event.is_action_pressed("view") and is_player_turn():
@@ -97,9 +110,16 @@ func _input(event):
 			for card in played_cards:
 				discardDeck.add_card(card)
 			print("damage done is ", dmg)
-			game_controller.current_state = GameController.GameState.ENEMY_TURN
-		else:
-			game_controller.current_state = GameController.GameState.PLAYER_TURN
+			if opponent.health <= 0:
+				game_controller.current_state = GameController.GameState.VICTORY
+			else:
+				game_controller.current_state = GameController.GameState.ENEMY_TURN
+		elif is_enemy_turn():
+			player.take_dmg_amt(20)
+			if player.health <= 0:
+				game_controller.current_state = GameController.GameState.GAMEOVER
+			else:
+				game_controller.current_state = GameController.GameState.PLAYER_TURN
 		
 func _process(_delta):
 	
@@ -112,19 +132,15 @@ func _process(_delta):
 		current_deck_text.set_text("draw")
 		
 	# show player selected hand
-	if game_controller.current_state == GameController.GameState.ENEMY_TURN:
-		current_turn_text.set_text("opponent")
-	else:
+	if is_player_turn():
 		current_turn_text.set_text("player")
-		
-	if game_controller.current_state == GameController.GameState.VICTORY:
-		pass
-	elif game_controller.current_state == GameController.GameState.GAMEOVER:
-		pass
-	else:
-		pass
-		# game_controller.transition(GameController.GameState.ENEMY_TURN)
-
+	elif is_enemy_turn():
+		current_turn_text.set_text("opponent")
+	elif game_controller.current_state == GameController.GameState.VICTORY:
+		current_turn_text.set_text("victory")
+	elif player.health <= 0:
+		game_controller.current_state = GameController.GameState.GAMEOVER
+		current_turn_text.set_text("defeat")
 		
 		
 		
