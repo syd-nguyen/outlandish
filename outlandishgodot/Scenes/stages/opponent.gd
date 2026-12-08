@@ -1,7 +1,7 @@
 @tool
 class_name Character extends Node2D
 
-@export var max_health: int = 20
+@export var max_health: int = 50
 var health: int = 20
 
 func set_health_values(_health: int, _max_health: int):

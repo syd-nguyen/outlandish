@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/opponent.gd" id="3_s4yy3"]
 [ext_resource type="Texture2D" uid="uid://cefrc8flss0y2" path="res://Assets/Characters/bearsmall.png" id="4_s4yy3"]
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="6_gfp4i"]
+[ext_resource type="Script" uid="uid://didt0kpkp237b" path="res://Scenes/stages/game_controller.gd" id="7_jjd6t"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
 animations = [{
@@ -45,19 +46,18 @@ hand_radius = 2000
 
 [node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
 script = ExtResource("3_s4yy3")
-max_health = 10
 
 [node name="HealthBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
 offset_left = 34.0
 offset_top = 130.0
 offset_right = 275.0
 offset_bottom = 177.0
-max_value = 10.0
+max_value = 50.0
 value = 10.0
 show_percentage = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opponent" unique_id=698930018]
-position = Vector2(149, 261)
+position = Vector2(230.00002, 249)
 scale = Vector2(0.07324224, 0.07324224)
 sprite_frames = SubResource("SpriteFrames_sxepx")
 frame = 1
@@ -68,10 +68,26 @@ position = Vector2(126, 672)
 script = ExtResource("6_gfp4i")
 metadata/_custom_type_script = "uid://cex53fkikl4o3"
 
-[node name="CurrentText" type="Label" parent="." unique_id=2140676801]
+[node name="DiscardDeck" type="Node2D" parent="." unique_id=4900828]
+position = Vector2(1320, 672)
+script = ExtResource("6_gfp4i")
+metadata/_custom_type_script = "uid://cex53fkikl4o3"
+
+[node name="CurrentDeckText" type="Label" parent="." unique_id=2140676801]
 offset_left = 38.0
 offset_top = 190.0
 offset_right = 103.0
 offset_bottom = 227.0
-text = "current
+text = "current deck
 "
+
+[node name="CurrentTurnText" type="Label" parent="." unique_id=1520377679]
+offset_left = 39.0
+offset_top = 215.0
+offset_right = 104.0
+offset_bottom = 252.0
+text = "current turn
+"
+
+[node name="GameController" type="Node2D" parent="." unique_id=1783677214]
+script = ExtResource("7_jjd6t")

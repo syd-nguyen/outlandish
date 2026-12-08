@@ -27,9 +27,12 @@ func roll_dice() -> int:
 	return dice_total
 	
 func get_dmg() -> int:
-	var total_roll = roll_dice()
-	print("total roll is ", total_roll)
-	if total_roll >= card_dice_check:
-		return total_roll * card_dice_dmg[0]
+	if card_ability == "none":
+		var total_roll = roll_dice()
+		print("total roll is ", total_roll)
+		if total_roll >= card_dice_check:
+			return total_roll * card_dice_dmg[0]
+		else:
+			return total_roll * card_dice_dmg[1]
 	else:
-		return total_roll * card_dice_dmg[1]
+		return 0

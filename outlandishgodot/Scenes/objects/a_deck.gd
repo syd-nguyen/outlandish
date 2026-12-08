@@ -35,10 +35,14 @@ func remove_card_by_index(index: int) -> Card:
 	
 func set_current(val: bool):
 	is_current = val
+	
+func redraw_cards():
+	for card in deck:
+		card.set_position(Vector2(0,0))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	pass
+	redraw_cards()
 	
 # Called when the node enters the scene tree for the first time.
 func _ready():
