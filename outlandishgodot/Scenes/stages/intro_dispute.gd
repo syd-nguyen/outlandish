@@ -1,5 +1,13 @@
 extends Node2D
 
+#to do:
+	#- add max hand limit
+	#- add tutorial prompts for intro dispute
+	#- add visual feedback for things ( ie. damage ) happening
+	#- add pathos/logos/ethos into code
+	#- code player inventory / deck
+	#- code shuffle of discard and put into draw
+	#- make drawing happen automatically
 @onready var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
 @onready var revise_card_scene: PackedScene = preload("res://Scenes/cards/ReviseCard.tscn")
 
