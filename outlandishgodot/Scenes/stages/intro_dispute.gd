@@ -12,6 +12,8 @@ extends Node2D
 @onready var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
 @onready var revise_card_scene: PackedScene = preload("res://Scenes/cards/ReviseCard.tscn")
 
+@onready var notifs = $Notif
+
 @onready var hand: Hand = $Hand
 @onready var toplay: Hand = $ToPlay
 @onready var drawDeck: aDeck = $DrawDeck
@@ -36,9 +38,6 @@ func _make_card(scene: PackedScene) -> Card:
 	
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	var text = notif.instantiate()
-	add_child(text)
-	text.show_notif()
 	toplay.add_card(_make_card(hug_card_scene))
 	toplay.add_card(_make_card(hug_card_scene))
 	hand.add_card(_make_card(hug_card_scene))
@@ -106,6 +105,12 @@ func _input(event):
 		current_cards.set_current(true)
 		non_current_cards.set_current(false)
 		non_current_cards_2.set_current(false)
+		if current_cards == drawDeck:
+			notifs.show_notif("changed to draw deck")
+		elif current_cards == hand:
+			notifs.show_notif("changed to hand")
+		else:
+			notifs.show_notif("changed to cards to play")
 			
 	# move current card to front with Y
 	elif event.is_action_pressed("view") and is_player_turn():

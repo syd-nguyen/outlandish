@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="6_gfp4i"]
 [ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="7_jjd6t"]
 [ext_resource type="Texture2D" uid="uid://btnukk5dvl4tc" path="res://Assets/Stages/intro_dispute_bg.png" id="8_a3lcl"]
+[ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="9_ocmru"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
 animations = [{
@@ -26,7 +27,7 @@ animations = [{
 [node name="IntroDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_rvfma")
 
-[node name="Label" type="Label" parent="." unique_id=43044004]
+[node name="ControlText" type="Label" parent="." unique_id=43044004]
 offset_left = 60.0
 offset_top = 50.0
 offset_right = 394.0
@@ -120,3 +121,6 @@ offset_right = 1441.0
 offset_bottom = 811.0
 texture = ExtResource("8_a3lcl")
 expand_mode = 3
+
+[node name="Notif" parent="." unique_id=456226567 instance=ExtResource("9_ocmru")]
+position = Vector2(-3, -1)
