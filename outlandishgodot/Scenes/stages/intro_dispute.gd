@@ -1,22 +1,25 @@
 extends Node2D
 
 #to do:
-	#- add max hand limit
+	#- add max hand limit and max to play limit
 	#- add tutorial prompts for intro dispute
 	#- add visual feedback for things ( ie. damage ) happening
 	#- add pathos/logos/ethos into code
 	#- code player inventory / deck
 	#- code shuffle of discard and put into draw
 	#- make drawing happen automatically
+	#- make cards with abilities do their abiltiies
 @onready var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
 @onready var revise_card_scene: PackedScene = preload("res://Scenes/cards/ReviseCard.tscn")
 
 @onready var hand: Hand = $Hand
 @onready var toplay: Hand = $ToPlay
-@onready var opponent: Character = $Opponent
-@onready var player: Character = $Player
 @onready var drawDeck: aDeck = $DrawDeck
 @onready var discardDeck: aDeck = $DiscardDeck
+
+@onready var opponent: Character = $Opponent
+@onready var player: Character = $Player
+
 @onready var current_deck_text: Label = $CurrentDeckText
 @onready var current_turn_text: Label = $CurrentTurnText
 
@@ -33,6 +36,9 @@ func _make_card(scene: PackedScene) -> Card:
 	
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	var text = notif.instantiate()
+	add_child(text)
+	text.show_notif()
 	toplay.add_card(_make_card(hug_card_scene))
 	toplay.add_card(_make_card(hug_card_scene))
 	hand.add_card(_make_card(hug_card_scene))

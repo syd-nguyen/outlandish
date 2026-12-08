@@ -40,7 +40,7 @@ position = Vector2(720, 2700)
 hand_radius = 2000
 
 [node name="ToPlay" parent="." unique_id=964674840 instance=ExtResource("2_rvfma")]
-position = Vector2(720, 2250)
+position = Vector2(720, 2300)
 hand_radius = 2000
 
 [node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
@@ -112,10 +112,10 @@ text = "current turn
 [node name="GameController" type="Node2D" parent="." unique_id=1783677214]
 script = ExtResource("7_jjd6t")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=32703757]
+[node name="Background" type="CanvasLayer" parent="." unique_id=32703757]
 layer = -10
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1168533157]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1168533157]
 offset_right = 1441.0
 offset_bottom = 811.0
 texture = ExtResource("8_a3lcl")
