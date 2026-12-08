@@ -95,6 +95,7 @@ script = ExtResource("6_gfp4i")
 metadata/_custom_type_script = "uid://cex53fkikl4o3"
 
 [node name="CurrentDeckText" type="Label" parent="." unique_id=2140676801]
+visible = false
 offset_left = 59.0
 offset_top = 157.0
 offset_right = 166.0
@@ -103,6 +104,7 @@ text = "current deck
 "
 
 [node name="CurrentTurnText" type="Label" parent="." unique_id=1520377679]
+visible = false
 offset_left = 64.0
 offset_top = 178.0
 offset_right = 171.0

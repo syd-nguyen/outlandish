@@ -47,6 +47,9 @@ func clear() -> Array[Card]:
 func is_not_empty() -> bool:
 	return hand.size() != 0
 	
+func get_size() -> int:
+	return hand.size()
+	
 # ---- used only within this script ----
 
 func remove_card_by_index(index: int) -> Card:
