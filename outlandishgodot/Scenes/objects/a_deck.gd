@@ -10,6 +10,7 @@ var is_current: bool = false
 func add_card(card: Card):
 	deck.append(card)
 	add_child(card)
+
 	
 func remove_card() -> Card:
 	var removed_card = remove_card_by_index(0)
@@ -24,6 +25,12 @@ func clear() -> Array[Card]:
 		
 func is_not_empty() -> bool:
 	return deck.size() != 0
+	
+func shuffle():
+	deck.shuffle()
+	
+func get_size() -> int:
+	return deck.size()
 	
 # ---- used only within this script ----
 

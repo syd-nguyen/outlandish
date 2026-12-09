@@ -23,7 +23,7 @@ func remove_card() -> Card:
 	return removed_card
 	
 func increment_selection(change: String):
-	if change == "add" and current_selected_card_index < hand.size():
+	if change == "add" and current_selected_card_index < hand.size() - 1:
 		current_selected_card_index += 1
 	elif change == "subtract" and current_selected_card_index > 0:
 		current_selected_card_index -= 1
@@ -46,6 +46,9 @@ func clear() -> Array[Card]:
 		
 func is_not_empty() -> bool:
 	return hand.size() != 0
+	
+func get_size() -> int:
+	return hand.size()
 	
 # ---- used only within this script ----
 

@@ -1,13 +1,27 @@
 extends Node2D
 
+#to do:
+	#- add max hand limit and max to play limit
+	#- add tutorial prompts for intro dispute
+	#// add visual feedback for things ( ie. damage ) happening
+	#- add pathos/logos/ethos into code
+	#- code player inventory / deck
+	#// code shuffle of discard and put into draw
+	#// make drawing happen automatically
+	#- make cards with abilities do their abiltiies
 @onready var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
 @onready var revise_card_scene: PackedScene = preload("res://Scenes/cards/ReviseCard.tscn")
 
+@onready var notifs = $Notif
+
 @onready var hand: Hand = $Hand
 @onready var toplay: Hand = $ToPlay
-@onready var opponent: Character = $Opponent
 @onready var drawDeck: aDeck = $DrawDeck
 @onready var discardDeck: aDeck = $DiscardDeck
+
+@onready var opponent: Character = $Opponent
+@onready var player: Character = $Player
+
 @onready var current_deck_text: Label = $CurrentDeckText
 @onready var current_turn_text: Label = $CurrentTurnText
 
@@ -17,6 +31,8 @@ extends Node2D
 @export var non_current_cards: aDeck
 @export var non_current_cards_2: aDeck
 
+var hand_limit = 2 
+var toplay_limit = 1
 
 func _make_card(scene: PackedScene) -> Card:
 	var card := scene.instantiate() as Card
@@ -27,15 +43,7 @@ func _ready():
 	toplay.add_card(_make_card(hug_card_scene))
 	toplay.add_card(_make_card(hug_card_scene))
 	hand.add_card(_make_card(hug_card_scene))
-	hand.add_card(_make_card(revise_card_scene))
-	hand.add_card(_make_card(hug_card_scene))
-	hand.add_card(_make_card(revise_card_scene))
 	drawDeck.add_card(_make_card(hug_card_scene))
-	drawDeck.add_card(_make_card(revise_card_scene))
-	drawDeck.add_card(_make_card(hug_card_scene))
-	discardDeck.add_card(_make_card(hug_card_scene))
-	discardDeck.add_card(_make_card(revise_card_scene))
-	discardDeck.add_card(_make_card(hug_card_scene))
 
 	current_cards = hand
 	non_current_cards = toplay
@@ -48,24 +56,34 @@ func _ready():
 func is_player_turn() -> bool:
 	return 	game_controller.current_state == GameController.GameState.PLAYER_TURN
 
+func is_enemy_turn() -> bool:
+	return 	game_controller.current_state == GameController.GameState.ENEMY_TURN
+
+
+func move_card(from, to):
+	var tomove = from.remove_card()
+	to.add_card(tomove)
+	
 func _input(event):
 	
 	# change selected card
 	if event.is_action_released("right_toggle") and is_player_turn():
-		if current_cards.is_not_empty():
+		if current_cards.is_not_empty() and current_cards != drawDeck:
 			current_cards.increment_selection("add")
 	elif event.is_action_released("left_toggle") and is_player_turn():
-		if current_cards.is_not_empty():
+		if current_cards.is_not_empty() and current_cards != drawDeck:
 			current_cards.increment_selection("subtract")
 		
 	# move card between hands with A
 	elif event.is_action_released("enter") and is_player_turn():
-		if current_cards == drawDeck and current_cards.deck.size() != 0:
-			var tomove = drawDeck.remove_card()
-			hand.add_card(tomove)
+		if current_cards == drawDeck:
+			if current_cards.deck.size() != 0:
+				move_card(drawDeck, hand)
 		elif current_cards == hand and current_cards.hand.size() != 0:
-			var tomove = hand.remove_card()
-			toplay.add_card(tomove)
+				if toplay.get_size() < toplay_limit:
+					move_card(hand, toplay)
+				else:
+					notifs.show_notif("at limit for stage")
 		elif current_cards.hand.size() != 0:
 			var tomove = toplay.remove_card()
 			hand.add_card(tomove)
@@ -79,7 +97,13 @@ func _input(event):
 		non_current_cards_2 = was_current
 		current_cards.set_current(true)
 		non_current_cards.set_current(false)
-		non_current_cards.set_current(false)
+		non_current_cards_2.set_current(false)
+		if current_cards == drawDeck:
+			notifs.show_notif("changed to draw deck")
+		elif current_cards == hand:
+			notifs.show_notif("changed to hand")
+		else:
+			notifs.show_notif("changed to cards to play")
 			
 	# move current card to front with Y
 	elif event.is_action_pressed("view") and is_player_turn():
@@ -91,17 +115,61 @@ func _input(event):
 		
 	# clear toplay cards with B
 	elif event.is_action_pressed("submit"):
-		if is_player_turn() and toplay.hand.size() != 0:
-			var played_cards = toplay.clear()		
-			var dmg = opponent.take_dmg(played_cards)
-			for card in played_cards:
-				discardDeck.add_card(card)
-			print("damage done is ", dmg)
-			game_controller.current_state = GameController.GameState.ENEMY_TURN
-		else:
-			game_controller.current_state = GameController.GameState.PLAYER_TURN
+		if is_player_turn():
+
+			if toplay.hand.size() != 0:
+				# clear played cards
+				var played_cards = toplay.clear()		
+				var dmg = opponent.take_dmg(played_cards)
+				for card in played_cards:
+					discardDeck.add_card(card)
+				# display damage info
+				print("damage done is ", dmg)
+				var notif = "player does " + str(dmg) + " damage"
+				notifs.show_notif(notif)
+				# end game or switch to opponent turn
+				if opponent.health <= 0:
+					game_controller.current_state = GameController.GameState.VICTORY
+					notifs.show_notif("VICTORY!!")
+				else:
+					game_controller.current_state = GameController.GameState.ENEMY_TURN
+					notifs.show_notif("opponent turn now")
+			else:
+				notifs.show_notif("must play at least one card")
+			
+		elif is_enemy_turn():
+			
+			player.take_dmg_amt(20)
+			notifs.show_notif("opponent does 20 damage")
+			if player.health <= 0:
+				game_controller.current_state = GameController.GameState.GAMEOVER
+				notifs.show_notif("GAME OVER.")
+			else:
+				game_controller.current_state = GameController.GameState.PLAYER_TURN
+				notifs.show_notif("player turn now")
+				var drew = 0
+				while hand.get_size() < hand_limit:
+					if drawDeck.get_size() != 0:
+						# draw up to hand size
+						move_card(drawDeck, hand)
+					else:
+						# reshuffle the discard pile if necessary
+						discardDeck.shuffle()
+						while discardDeck.get_size() > 0:
+							move_card(discardDeck, drawDeck)
+						notifs.show_notif("reshuffled discard into draw")
+						# then redraw
+						move_card(drawDeck, hand)
+					drew += 1
+				# show notification
+				if drew != 0:
+					if drew == 1:
+						notifs.show_notif("player drew 1 card")
+					else:
+						var notif = "player drew " + str(drew) + " cards"
+						notifs.show_notif(notif)
 		
-func _process(_delta):
+func _process(_delta):	
 	
 	# show player selected hand
 	if current_cards == hand:
@@ -111,20 +179,17 @@ func _process(_delta):
 	else:
 		current_deck_text.set_text("draw")
 		
+	
 	# show player selected hand
-	if game_controller.current_state == GameController.GameState.ENEMY_TURN:
-		current_turn_text.set_text("opponent")
-	else:
+	if is_player_turn():
 		current_turn_text.set_text("player")
-		
-	if game_controller.current_state == GameController.GameState.VICTORY:
-		pass
-	elif game_controller.current_state == GameController.GameState.GAMEOVER:
-		pass
-	else:
-		pass
-		# game_controller.transition(GameController.GameState.ENEMY_TURN)
-
+	elif is_enemy_turn():
+		current_turn_text.set_text("opponent")
+	elif game_controller.current_state == GameController.GameState.VICTORY:
+		current_turn_text.set_text("victory")
+	elif player.health <= 0:
+		game_controller.current_state = GameController.GameState.GAMEOVER
+		current_turn_text.set_text("defeat")
 		
 		
 		
