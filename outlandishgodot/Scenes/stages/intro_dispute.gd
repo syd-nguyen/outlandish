@@ -6,8 +6,8 @@ extends Node2D
 	#// add visual feedback for things ( ie. damage ) happening
 	#- add pathos/logos/ethos into code
 	#- code player inventory / deck
-	#- code shuffle of discard and put into draw
-	#- make drawing happen automatically
+	#// code shuffle of discard and put into draw
+	#// make drawing happen automatically
 	#- make cards with abilities do their abiltiies
 @onready var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
 @onready var revise_card_scene: PackedScene = preload("res://Scenes/cards/ReviseCard.tscn")
@@ -32,7 +32,7 @@ extends Node2D
 @export var non_current_cards_2: aDeck
 
 var hand_limit = 2 
-var to_play = 1
+var toplay_limit = 1
 
 func _make_card(scene: PackedScene) -> Card:
 	var card := scene.instantiate() as Card
@@ -78,13 +78,12 @@ func _input(event):
 	elif event.is_action_released("enter") and is_player_turn():
 		if current_cards == drawDeck:
 			if current_cards.deck.size() != 0:
-				var tomove = drawDeck.remove_card()
-				hand.add_card(tomove)
-			else:
-				pass
+				move_card(drawDeck, hand)
 		elif current_cards == hand and current_cards.hand.size() != 0:
-			var tomove = hand.remove_card()
-			toplay.add_card(tomove)
+				if toplay.get_size() < toplay_limit:
+					move_card(hand, toplay)
+				else:
+					notifs.show_notif("at limit for stage")
 		elif current_cards.hand.size() != 0:
 			var tomove = toplay.remove_card()
 			hand.add_card(tomove)

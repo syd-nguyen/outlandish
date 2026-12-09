@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0jorcp1igxe2"]
 
 [ext_resource type="Script" uid="uid://dylop3dky64tw" path="res://Scripts/OpeningDialog.gd" id="1_e0p1p"]
+[ext_resource type="Texture2D" uid="uid://dpr6l6dgn6ysb" path="res://Assets/Icons/A.png" id="2_fhqrl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sxepx"]
 font_size = 28
@@ -8,6 +9,14 @@ font_size = 28
 [node name="DialogManager" type="CanvasLayer" unique_id=672265344]
 process_mode = 3
 script = ExtResource("1_e0p1p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1997140282]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="DialogBox" type="Control" parent="." unique_id=1843538054]
 layout_mode = 3
@@ -47,3 +56,20 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "this is the dialog text"
 label_settings = SubResource("LabelSettings_sxepx")
+
+[node name="AdvanceIcon" type="TextureRect" parent="DialogBox" unique_id=242669450]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -54.25
+offset_top = -54.5
+offset_right = -15.25
+offset_bottom = -15.5
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_fhqrl")
+expand_mode = 3
