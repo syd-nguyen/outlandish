@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dylop3dky64tw" path="res://Scripts/OpeningDialog.gd" id="1_e0p1p"]
 [ext_resource type="Texture2D" uid="uid://dpr6l6dgn6ysb" path="res://Assets/Icons/A.png" id="2_fhqrl"]
+[ext_resource type="PackedScene" uid="uid://1v3ei1qqyrks" path="res://Scenes/objects/fade.tscn" id="3_kcq01"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sxepx"]
 font_size = 28
@@ -73,3 +74,5 @@ grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource("2_fhqrl")
 expand_mode = 3
+
+[node name="Fade" parent="." unique_id=767754012 instance=ExtResource("3_kcq01")]

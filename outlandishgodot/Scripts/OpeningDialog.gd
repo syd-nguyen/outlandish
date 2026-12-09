@@ -3,6 +3,8 @@ extends CanvasLayer
 @onready var dialog_box: Control = $DialogBox
 @onready var dialog_text: Label = $DialogBox/DialogText
 @onready var advance_icon: TextureRect = $DialogBox/AdvanceIcon
+@onready var fade: CanvasLayer = $Fade
+
 
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0
@@ -13,10 +15,10 @@ var typing_time: float
 
 func _ready() -> void:
 	dialog_box.visible = false
-	start_dialog(["welcome to a world worn and weathered [space]",
+	start_dialog(["welcome to a world worn and weathered",
 					"it's been an age or so since the end of times",
 					"the world as it was is gone",
-					"and you miss it",
+					"and you miss it oh so dearly",
 					"alas, the sheltered insist on staying in",
 					"any claims you make, they dismiss as outlandish",
 					"but the truth is that the outlands are calling",
