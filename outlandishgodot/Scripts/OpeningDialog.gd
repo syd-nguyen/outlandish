@@ -4,8 +4,9 @@ extends CanvasLayer
 @onready var dialog_text: Label = $DialogBox/DialogText
 @onready var advance_icon: TextureRect = $DialogBox/AdvanceIcon
 @onready var fade: CanvasLayer = $Fade
+@onready var player_scene: PackedScene = preload("res://Scenes/characters/player.tscn")
 
-
+var debug = true
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0
 var dialog_is_done: bool = false # used so that you can't advance the dialog when it isn't done yet
@@ -40,8 +41,11 @@ func start_dialog(lines: Array[String]):
 	dialog_is_done = true
 	
 func _input(event):
-	if event.is_action_pressed("enter") and dialog_is_done:
-		advance_dialog()
+	if event.is_action_pressed("enter"):
+		if debug:
+			advance_dialog()
+		elif dialog_is_done:
+			advance_dialog()
 	
 func advance_dialog():
 	if current_line_index < dialog_lines.size() - 1:
@@ -58,7 +62,12 @@ func advance_dialog():
 	else:
 		get_tree().paused = false
 		dialog_box.visible = false
-		get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
+		# not sure why this isn't working
+		await fade.fade(1.0, 2.0).finished
+		var player = player_scene.instantiate()
+		#add_child(player)
+		#await fade.fade(0.0, 2.0).finished
+		get_tree().change_scene_to_file("res://Scenes/characters/player.tscn")
 
 func show_advance_icon_if_applicable():
 	if dialog_is_done:
