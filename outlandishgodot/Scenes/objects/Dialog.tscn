@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cipkd5hfo4mwl"]
+
+[ext_resource type="Script" uid="uid://be2nt53lohwx4" path="res://Scripts/objects/dialog.gd" id="1_kyiwa"]
+
+[node name="Dialog" type="Node2D" unique_id=1677546403]
+script = ExtResource("1_kyiwa")

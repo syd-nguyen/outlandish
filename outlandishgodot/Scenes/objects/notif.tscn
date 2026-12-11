@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d1s8mctv1d0ya"]
+
+[ext_resource type="Script" uid="uid://bmoe5y21ukpbq" path="res://Scripts/objects/notif.gd" id="1_20jl0"]
+[ext_resource type="PackedScene" uid="uid://b7cgy8kutg7e0" path="res://Scenes/objects/notification.tscn" id="2_4p23a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjuxn"]
+bg_color = Color(0.6, 0.6, 0.6, 0.49019608)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.44705883, 0.44705883, 0.44705883, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Notif" type="Node2D" unique_id=456226567]
+script = ExtResource("1_20jl0")
+
+[node name="Notifs" type="VBoxContainer" parent="." unique_id=1107196495]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 1127.0
+offset_top = 54.0
+offset_right = 1388.0
+offset_bottom = 240.0
+grow_horizontal = 2
+
+[node name="Label" parent="Notifs" unique_id=757427860 instance=ExtResource("2_4p23a")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_cjuxn")
