@@ -20,16 +20,17 @@ func _ready() -> void:
 
 
 func _on_npc_interacted(npc: NPC) -> void:
-	var player := get_tree().get_first_node_in_group("player")
-	if player and player.has_method("start_interaction"):
-		player.start_interaction()
-
-	# For now, just print the dialogue. Module 11 will add the real dialogue UI.
 	if npc.npc_data:
-		for line in npc.npc_data.dialogue_lines:
-			print(npc.npc_data.display_name + ": " + line)
+		get_tree().change_scene_to_file(npc.npc_data.dispute_scene)
+	#var player := get_tree().get_first_node_in_group("player")
+	#if player and player.has_method("start_interaction"):
+	#	player.start_interaction()
+
+	#if npc.npc_data:
+	#	for line in npc.npc_data.dialogue_lines:
+	#		print(npc.npc_data.display_name + ": " + line)
 
 	# End interaction after a short delay (placeholder)
-	await get_tree().create_timer(0.5).timeout
-	if player and player.has_method("end_interaction"):
-		player.end_interaction()
+	#await get_tree().create_timer(0.5).timeout
+	#if player and player.has_method("end_interaction"):
+	#	player.end_interaction()
