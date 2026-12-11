@@ -6,6 +6,7 @@ class_name NPCData
 @export var display_name: String = ""
 @export var sprite_frames: SpriteFrames
 @export var facing_direction: Vector2 = Vector2.DOWN
+@export var dispute_scene: String
 
 @export_group("Dialogue")
 @export var dialogue_lines: Array[String] = []

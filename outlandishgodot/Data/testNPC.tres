@@ -19,5 +19,6 @@ script = ExtResource("1_7qfy6")
 id = "testNPC"
 display_name = "joe"
 sprite_frames = SubResource("SpriteFrames_gajnc")
+dispute_scene = "res://Scenes/stages/dispute_stage.tscn"
 dialogue_lines = Array[String](["welcome to the game!"])
 metadata/_custom_type_script = "uid://nsnk76hmf2fl"
