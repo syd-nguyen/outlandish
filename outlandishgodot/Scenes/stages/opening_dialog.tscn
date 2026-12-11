@@ -1,11 +1,8 @@
 [gd_scene format=3 uid="uid://b0jorcp1igxe2"]
 
 [ext_resource type="Script" uid="uid://dylop3dky64tw" path="res://Scripts/OpeningDialog.gd" id="1_e0p1p"]
-[ext_resource type="Texture2D" uid="uid://dpr6l6dgn6ysb" path="res://Assets/Icons/A.png" id="2_fhqrl"]
+[ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="2_kcq01"]
 [ext_resource type="PackedScene" uid="uid://1v3ei1qqyrks" path="res://Scenes/objects/fade.tscn" id="3_kcq01"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_sxepx"]
-font_size = 28
 
 [node name="DialogManager" type="CanvasLayer" unique_id=672265344]
 process_mode = 3
@@ -18,61 +15,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
-[node name="DialogBox" type="Control" parent="." unique_id=1843538054]
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -487.25
-offset_top = -67.5
-offset_right = 487.25
-offset_bottom = 67.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="DialogBox" unique_id=595794248]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.23, 0.23, 0.23, 0.627451)
-
-[node name="DialogText" type="Label" parent="DialogBox" unique_id=584081825]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -166.0
-offset_top = -14.5
-offset_right = 166.0
-offset_bottom = 14.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "this is the dialog text"
-label_settings = SubResource("LabelSettings_sxepx")
-
-[node name="AdvanceIcon" type="TextureRect" parent="DialogBox" unique_id=242669450]
-visible = false
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -54.25
-offset_top = -54.5
-offset_right = -15.25
-offset_bottom = -15.5
-grow_horizontal = 0
-grow_vertical = 0
-texture = ExtResource("2_fhqrl")
-expand_mode = 3
+[node name="DialogBox" parent="." unique_id=1352251643 instance=ExtResource("2_kcq01")]
+metadata/_edit_use_anchors_ = true
 
 [node name="Fade" parent="." unique_id=767754012 instance=ExtResource("3_kcq01")]
+visible = false
