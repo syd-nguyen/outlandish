@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://chairoksjarmv" path="res://Assets/cover.png" id="1_pposm"]
 [ext_resource type="Script" uid="uid://bu3xpk3dxg41j" path="res://Scripts/MainMenuScript.gd" id="1_web8u"]
+[ext_resource type="PackedScene" uid="uid://1v3ei1qqyrks" path="res://Scenes/objects/fade.tscn" id="3_rtnl3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pposm"]
 texture = ExtResource("1_pposm")
@@ -48,14 +49,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_pposm")
 
 [node name="Button" type="Button" parent="." unique_id=1700031564]
 layout_mode = 0
-offset_left = 1318.0
-offset_top = 676.0
-offset_right = 1567.0
-offset_bottom = 731.0
+offset_left = 1007.0
+offset_top = 508.0
+offset_right = 1256.0
+offset_bottom = 563.0
 theme_override_colors/font_hover_color = Color(0.16, 0.16, 0.16, 1)
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_0x0mv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bgp44")
 text = "new game"
+
+[node name="Fade" parent="." unique_id=767754012 instance=ExtResource("3_rtnl3")]
 
 [connection signal="pressed" from="Button" to="." method="_on_start_pressed"]

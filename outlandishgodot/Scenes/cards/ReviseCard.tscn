@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://voyapyql52an"]
 
 [ext_resource type="Script" uid="uid://dkx2wef1lcm4q" path="res://Scenes/objects/card.gd" id="1_2wtuy"]
+[ext_resource type="Script" uid="uid://1ma2wgl1lu5p" path="res://Scenes/cards/revise_card.gd" id="1_yhmu5"]
 [ext_resource type="Texture2D" uid="uid://cwq36gr58no3a" path="res://Assets/Cards/revise.png" id="2_2wtuy"]
 
 [node name="ReviseCard" type="Node2D" unique_id=1061483933]
+script = ExtResource("1_yhmu5")
 
 [node name="Card" type="Node2D" parent="." unique_id=1905321585 node_paths=PackedStringArray("card_image")]
 script = ExtResource("1_2wtuy")
 card_name = "hug"
 card_dice = Array[int]([10])
+card_dice_dmg = Array[int]([])
 card_image = NodePath("../CardImage")
 card_ability = "none"
 card_trait = "none"
