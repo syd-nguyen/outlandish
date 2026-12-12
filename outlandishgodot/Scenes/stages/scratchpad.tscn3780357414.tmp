@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d2jldkr0ns0hs"]
+
+[ext_resource type="Script" uid="uid://gs3qnek423r1" path="res://Scenes/stages/scratchpad.gd" id="1_cjuxn"]
+
+[node name="Scratchpad" type="Node2D" unique_id=1241684744]
+script = ExtResource("1_cjuxn")

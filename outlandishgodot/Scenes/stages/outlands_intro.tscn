@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cpcc7pg4v0vrl"]
+
+[ext_resource type="PackedScene" uid="uid://cvkl4eb4jh3tn" path="res://Scenes/characters/player.tscn" id="3_ufq0u"]
+
+[node name="OutlandsIntro" type="Node2D" unique_id=1570413777]
+
+[node name="player" parent="." unique_id=265950687 instance=ExtResource("3_ufq0u")]
+position = Vector2(485, 309)

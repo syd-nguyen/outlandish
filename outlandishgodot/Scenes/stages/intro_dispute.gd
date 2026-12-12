@@ -19,6 +19,11 @@ extends Node2D
 @onready var drawDeck: aDeck = $DrawDeck
 @onready var discardDeck: aDeck = $DiscardDeck
 
+@onready var dialog_box: Control = $Dialog/DialogBox
+@onready var dialog_text: Label = $Dialog/DialogBox/DialogText
+@onready var advance_icon: TextureRect = $Dialog/DialogBox/AdvanceIcon
+@onready var dialog_dimmer: ColorRect = $Dialog/DialogDimmer
+
 @onready var opponent: Character = $Opponent
 @onready var player: Character = $Player
 
@@ -31,6 +36,13 @@ extends Node2D
 @export var non_current_cards: aDeck
 @export var non_current_cards_2: aDeck
 
+var in_dialog: bool = true
+var dialog_lines: Array[String] = []
+var current_line_index: int = 0
+var dialog_is_done: bool = false
+var typing_speed: float = 15
+var typing_time: float
+
 var hand_limit = 2 
 var toplay_limit = 1
 
@@ -38,8 +50,58 @@ func _make_card(scene: PackedScene) -> Card:
 	var card := scene.instantiate() as Card
 	return card
 	
+
+func start_dialog(lines: Array[String]):
+	dialog_dimmer.visible = true
+	dialog_lines = lines
+	current_line_index = 0
+	dialog_box.visible = true
+	dialog_text.visible_characters = 0
+	typing_time = 0
+	dialog_text.text = dialog_lines[current_line_index]
+	dialog_is_done = false
+	while dialog_text.visible_characters < dialog_text.get_total_character_count():
+		typing_time += get_process_delta_time()
+		dialog_text.visible_characters = typing_speed * typing_time as int
+		await get_tree().process_frame
+	dialog_is_done = true
+	
+func advance_dialog():
+	if current_line_index < dialog_lines.size() - 1:
+		current_line_index += 1
+		dialog_text.visible_characters = 0
+		typing_time = 0
+		dialog_text.text = dialog_lines[current_line_index]
+		dialog_is_done = false
+		while dialog_text.visible_characters < dialog_text.get_total_character_count():
+			typing_time += get_process_delta_time()
+			dialog_text.visible_characters = typing_speed * typing_time as int
+			await get_tree().process_frame
+		dialog_is_done = true
+	else:
+		dialog_dimmer.visible = false
+		dialog_box.visible = false
+		in_dialog = false
+	
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	
+	in_dialog = true
+	
+	start_dialog(['you have entered a dispute !',
+				'your goal is to convince Markus',
+				'that The Outlands are worth adventuring into',
+				'using your stratgies, you have to wear down his skeptibility',
+				'but ! you have to do so before he wears down your credibility',
+				'the cards below are your hand',
+				"and the cards above are the cards you're about to play",
+				'the cards to the left are your draw pile',
+				'and the discard pile will be on the right',
+				'the controls are along the top',
+				"and the top right tells you what's going on as it happens",
+				"at the beginning of each turn, you'll draw up to three cards",
+				'that should be enough to get you started !',
+				'good luck and godspeed !!'])
 	toplay.add_card(_make_card(hug_card_scene))
 	toplay.add_card(_make_card(hug_card_scene))
 	hand.add_card(_make_card(hug_card_scene))
@@ -75,6 +137,8 @@ func _input(event):
 			current_cards.increment_selection("subtract")
 		
 	# move card between hands with A
+	elif event.is_action_released("enter") and in_dialog:
+		advance_dialog()
 	elif event.is_action_released("enter") and is_player_turn():
 		if current_cards == drawDeck:
 			if current_cards.deck.size() != 0:
@@ -168,9 +232,15 @@ func _input(event):
 					else:
 						var notif = "player drew " + str(drew) + " cards"
 						notifs.show_notif(notif)
-		
-func _process(_delta):	
 	
+func show_advance_icon_if_applicable():
+	if dialog_is_done and in_dialog:
+		advance_icon.visible = true
+	else:
+		advance_icon.visible = false
+
+func _process(_delta):	
+	show_advance_icon_if_applicable()
 	# show player selected hand
 	if current_cards == hand:
 		current_deck_text.set_text("hand")

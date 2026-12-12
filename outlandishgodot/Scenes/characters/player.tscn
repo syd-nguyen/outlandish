@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djifadyy3hkm4" path="res://Scripts/PlayerScript.gd" id="1_v0iea"]
 [ext_resource type="Texture2D" uid="uid://b47diugvlpect" path="res://Assets/PlayerIdleDraft.png" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="3_5cv2o"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6t5aa"]
 animations = [{
@@ -28,3 +29,7 @@ sprite_frames = SubResource("SpriteFrames_6t5aa")
 position = Vector2(0, 6)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="DeckOwned" type="Node2D" parent="." unique_id=1090612121]
+script = ExtResource("3_5cv2o")
+metadata/_custom_type_script = "uid://cex53fkikl4o3"

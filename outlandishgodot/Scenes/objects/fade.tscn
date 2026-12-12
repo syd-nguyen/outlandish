@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://1v3ei1qqyrks"]
+
+[ext_resource type="Script" uid="uid://cx11urbir5bvk" path="res://Scripts/objects/fade.gd" id="1_kd1u7"]
+
+[node name="Fade" type="CanvasLayer" unique_id=767754012]
+script = ExtResource("1_kd1u7")
+
+[node name="BlackScreen" type="ColorRect" parent="." unique_id=477488815]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

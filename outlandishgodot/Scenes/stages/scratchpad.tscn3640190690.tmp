@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d2jldkr0ns0hs"]
+
+[ext_resource type="Script" uid="uid://gs3qnek423r1" path="res://Scenes/stages/scratchpad.gd" id="1_cjuxn"]
+[ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="1_ipe4v"]
+
+[node name="Scratchpad" type="Node2D" unique_id=1241684744]
+script = ExtResource("1_cjuxn")
+
+[node name="Notif" parent="." unique_id=456226567 instance=ExtResource("1_ipe4v")]
