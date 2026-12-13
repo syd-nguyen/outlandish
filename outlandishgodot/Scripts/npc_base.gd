@@ -9,7 +9,7 @@ signal interacted(npc: NPC)
 var _player_in_range: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var _interaction_prompt: Label = $prompt
+@onready var _interaction_prompt: Sprite2D = $prompt
 @onready var _interaction_zone: Area2D = $CollisionShape2D/InteractZone
 
 
@@ -26,7 +26,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _player_in_range:
 		return
 
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("enter"):
 		_face_player()
 		get_viewport().set_input_as_handled()
 		interacted.emit(self)
