@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var fade: CanvasLayer = $Fade
 @onready var intro_scene: PackedScene = preload("res://Scenes/stages/demo.tscn")
 
-var debug = true
+var debug = false
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0
 var dialog_is_done: bool = false # used so that you can't advance the dialog when it isn't done yet
@@ -16,15 +16,14 @@ var typing_time: float
 
 func _ready() -> void:
 	dialog_box.visible = false
-	start_dialog(["welcome to a world worn and weathered", "it's been some time"])
-	#start_dialog(["welcome to a world worn and weathered",
-					#"it's been an age or so since the end of times",
-					#"the world as it was is gone",
-					#"and you miss it oh so dearly",
-					#"alas, the sheltered insist on staying in",
-					#"any claims you make, they dismiss as outlandish",
-					#"but the truth is that the outlands are calling",
-					#"it is time to begin again"])
+	start_dialog(["welcome to a world worn and weathered",
+					"it's been an age or so since the end of times",
+					"the world as it was is gone",
+					"and you miss it oh so dearly",
+					"alas, the sheltered insist on staying in",
+					"any claims you make, they dismiss as outlandish",
+					"but the truth is that the outlands are calling",
+					"it is time to begin again"])
 
 func start_dialog(lines: Array[String]):
 	get_tree().paused = true

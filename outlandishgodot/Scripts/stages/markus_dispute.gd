@@ -244,7 +244,6 @@ func handle_victory():
 	notifs.show_notif("VICTORY!!")
 	await get_tree().create_timer(1.0).timeout
 	notifs.show_notif("you now get a new card !")
-	player.h
 	get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
 	
 func handle_defeat():
