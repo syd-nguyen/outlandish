@@ -34,6 +34,7 @@ var typing_time: float
 
 var hand_limit = 3
 var toplay_limit = 1
+var onwin = [make_card(hug_card_scene)]
 
 # ----- ready, process, and input -----
 
@@ -138,10 +139,7 @@ func _input(event):
 				notifs.show_notif(notif)
 				# end game or switch to opponent turn
 				if opponent.health <= 0:
-					game_controller.current_state = GameController.GameState.VICTORY
-					notifs.show_notif("VICTORY!!")
-					await get_tree().create_timer(1.0).timeout
-					get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
+					handle_victory()
 				else:
 					game_controller.current_state = GameController.GameState.ENEMY_TURN
 					notifs.show_notif("opponent turn now")
@@ -149,10 +147,7 @@ func _input(event):
 					player.take_dmg_amt(5)
 					notifs.show_notif("opponent does 5 damage")
 					if player.health <= 0:
-						game_controller.current_state = GameController.GameState.GAMEOVER
-						notifs.show_notif("GAME OVER.")
-						await get_tree().create_time(1.0).timeout
-						get_tree().change_scene_to_file("res://Scenes/stages/gameover.tscn")
+						handle_defeat()
 					else:
 						game_controller.current_state = GameController.GameState.PLAYER_TURN
 						notifs.show_notif("player turn now")
@@ -234,3 +229,17 @@ func show_advance_icon_if_applicable():
 		advance_icon.visible = true
 	else:
 		advance_icon.visible = false
+
+func handle_victory():
+	game_controller.current_state = GameController.GameState.VICTORY
+	notifs.show_notif("VICTORY!!")
+	await get_tree().create_timer(1.0).timeout
+	get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
+	
+func handle_defeat():
+	game_controller.current_state = GameController.GameState.GAMEOVER
+	notifs.show_notif("GAME OVER.")
+	await get_tree().create_time(1.0).timeout
+	get_tree().change_scene_to_file("res://Scenes/stages/gameover.tscn")
+	
+	

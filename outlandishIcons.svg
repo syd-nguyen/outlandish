@@ -23,15 +23,16 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.9578168"
-     inkscape:cx="16.08935"
-     inkscape:cy="287.8206"
+     inkscape:zoom="3.9156336"
+     inkscape:cx="-48.906517"
+     inkscape:cy="510.64533"
      inkscape:window-width="1920"
      inkscape:window-height="991"
      inkscape:window-x="-9"
      inkscape:window-y="-9"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
+     inkscape:current-layer="layer1"
+     showgrid="false" />
   <defs
      id="defs1" />
   <g
@@ -153,6 +154,50 @@
        cx="431.85861"
        cy="131.52406"
        r="11.237006"
+       transform="rotate(90)" />
+    <circle
+       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="circle16"
+       cx="-108.79467"
+       cy="502.60068"
+       r="11.237006"
+       inkscape:export-filename="outlandishgodot\Assets\Icons\B.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <circle
+       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="circle17"
+       cx="-108.79467"
+       cy="548.05945"
+       r="11.237006" />
+    <circle
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke;fill-opacity:1"
+       id="circle18"
+       cx="525.33008"
+       cy="86.065269"
+       r="11.237006"
+       transform="rotate(90)" />
+    <circle
+       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="circle19"
+       cx="525.33008"
+       cy="131.52406"
+       r="11.237006"
+       transform="rotate(90)" />
+    <rect
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:4.80691;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect19"
+       width="21.44569"
+       height="47.55714"
+       x="-119.51751"
+       y="501.55148" />
+    <rect
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:4.80691;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect20"
+       width="21.44569"
+       height="47.55714"
+       x="514.60718"
+       y="85.01609"
        transform="rotate(90)" />
   </g>
 </svg>
