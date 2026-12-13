@@ -7,26 +7,98 @@
 [ext_resource type="Texture2D" uid="uid://yp0ondnxfc6t" path="res://Assets/Icons/B.png" id="5_8y0pr"]
 [ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="6_g78iw"]
 [ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/character.gd" id="7_nhllb"]
-[ext_resource type="Texture2D" uid="uid://ddarafrtcr1ia" path="res://Assets/Characters/beartall.png" id="8_ag5si"]
-[ext_resource type="Texture2D" uid="uid://cefrc8flss0y2" path="res://Assets/Characters/bearsmall.png" id="9_ve2l7"]
+[ext_resource type="Texture2D" uid="uid://d2tyviomn45ua" path="res://Assets/Characters/markus_spritesheet.png" id="8_0tpxf"]
+[ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/Characters/player_spritesheet.png" id="9_egc11"]
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="10_xb06f"]
 [ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="11_8275n"]
 [ext_resource type="Texture2D" uid="uid://btnukk5dvl4tc" path="res://Assets/Stages/intro_dispute_bg.png" id="12_2sssc"]
 [ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="13_kp77e"]
 [ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="14_n1yac"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5olq"]
+atlas = ExtResource("8_0tpxf")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwnnv"]
+atlas = ExtResource("8_0tpxf")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y0pr"]
+atlas = ExtResource("8_0tpxf")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g78iw"]
+atlas = ExtResource("8_0tpxf")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhllb"]
+atlas = ExtResource("8_0tpxf")
+region = Rect2(1600, 0, 400, 400)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_ag5si")
+"texture": SubResource("AtlasTexture_t5olq")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_ve2l7")
+"texture": SubResource("AtlasTexture_pwnnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y0pr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g78iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhllb")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 2.5
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag5si"]
+atlas = ExtResource("9_egc11")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ve2l7"]
+atlas = ExtResource("9_egc11")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xb06f"]
+atlas = ExtResource("9_egc11")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8275n"]
+atlas = ExtResource("9_egc11")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sssc"]
+atlas = ExtResource("9_egc11")
+region = Rect2(1600, 0, 400, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlrdm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag5si")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ve2l7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xb06f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8275n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sssc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
 }]
 
 [node name="MarkusDispute" type="Node2D" unique_id=1688112110]
@@ -86,9 +158,8 @@ show_percentage = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opponent" unique_id=698930018]
 position = Vector2(231.00002, 327)
-scale = Vector2(0.10644534, 0.10888675)
+scale = Vector2(0.5, 0.514)
 sprite_frames = SubResource("SpriteFrames_sxepx")
-frame = 1
 frame_progress = 0.74722075
 
 [node name="Player" type="Node2D" parent="." unique_id=55106187]
@@ -104,12 +175,10 @@ value = 50.0
 fill_mode = 3
 show_percentage = false
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=117919769]
-position = Vector2(1210, 333)
-scale = Vector2(0.1157227, 0.11132814)
-sprite_frames = SubResource("SpriteFrames_sxepx")
-frame = 1
-frame_progress = 0.74722075
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2004237752]
+position = Vector2(1170, 327)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qlrdm")
 
 [node name="DrawDeck" type="Node2D" parent="." unique_id=216120852]
 position = Vector2(126, 672)

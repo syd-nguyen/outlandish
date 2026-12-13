@@ -15,9 +15,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="OutlandishGodot"
-run/main_scene="uid://d2ejaw7ggo611"
+run/main_scene="uid://w32bodoedc5m"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://dpdm67qgjdtr3"
 
 [display]
 

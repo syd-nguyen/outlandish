@@ -15,7 +15,9 @@ extends Node2D
 @onready var dialog_dimmer: ColorRect = $Dialog/DialogDimmer
 
 @onready var opponent: Character = $Opponent
+@onready var opponent_sprite: AnimatedSprite2D = $Opponent/AnimatedSprite2D
 @onready var player: Character = $Player
+@onready var player_sprite: AnimatedSprite2D = $Player/AnimatedSprite2D
 
 @onready var current_deck_text: Label = $CurrentDeckText
 @onready var current_turn_text: Label = $CurrentTurnText
@@ -34,11 +36,15 @@ var typing_time: float
 
 var hand_limit = 3
 var toplay_limit = 1
-var onwin = [make_card(hug_card_scene)]
+var onwin: Array[Card] = []
 
 # ----- ready, process, and input -----
 
 func _ready():
+	
+	onwin = [make_card(hug_card_scene)]
+	player_sprite.flip_h = true
+
 	
 	in_dialog = true
 	
@@ -76,6 +82,9 @@ func _ready():
 	
 func _process(_delta):	
 	show_advance_icon_if_applicable()
+	if not in_dialog:
+		player_sprite.play("default")
+		opponent_sprite.play("default")
 	
 func _input(event):
 	
@@ -234,6 +243,8 @@ func handle_victory():
 	game_controller.current_state = GameController.GameState.VICTORY
 	notifs.show_notif("VICTORY!!")
 	await get_tree().create_timer(1.0).timeout
+	notifs.show_notif("you now get a new card !")
+	player.
 	get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
 	
 func handle_defeat():
