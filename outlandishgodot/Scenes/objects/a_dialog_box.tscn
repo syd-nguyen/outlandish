@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ccxe5oehmgxb1" path="res://Scripts/objects/a_dialog_box.gd" id="1_rh0ya"]
 [ext_resource type="Texture2D" uid="uid://dpr6l6dgn6ysb" path="res://Assets/Icons/A.png" id="2_23hm0"]
+[ext_resource type="FontFile" uid="uid://wnerq0nmaemq" path="res://Assets/Silkscreen-Regular.ttf" id="2_y4s8b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sxepx"]
+font = ExtResource("2_y4s8b")
 font_size = 28
 
 [node name="DialogBox" type="Control" unique_id=1352251643]
