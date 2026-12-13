@@ -5,16 +5,9 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	hand.add_card(make_card(hug_card_scene)) # Replace with function body.
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
-	hand.add_card(make_card(hug_card_scene))
+	for card_name in Global.player_deck_owned:
+		var card_scene = Global.card_options[card_name]
+		hand.add_card(make_card(card_scene))
 	hand.set_current(true)
 
 
