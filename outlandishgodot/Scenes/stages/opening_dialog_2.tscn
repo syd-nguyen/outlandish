@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://chysmxk0qkppp"]
+
+[ext_resource type="PackedScene" uid="uid://du1oy3c0xc1nn" path="res://Scenes/objects/a_dialog_box.tscn" id="1_dxhqt"]
+[ext_resource type="Script" uid="uid://5uk41bu55ks4" path="res://Scenes/stages/opening_dialog_2.gd" id="1_sfj5s"]
+
+[node name="OpeningDialog2" type="Node2D" unique_id=1825085795]
+script = ExtResource("1_sfj5s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1528169216]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=136801695]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("1_dxhqt")]
+textlines = Array[String](["welcome to a world worn and weathered", "it's been an age or so since the end of times", "the world as it was is gone", "and you miss it oh so dearly", "alas, the sheltered insist on staying in", "any claims you make, they dismiss as outlandish", "but the truth is that the outlands are calling", "it is time to begin again ."])

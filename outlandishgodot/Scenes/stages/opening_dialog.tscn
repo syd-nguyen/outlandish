@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dylop3dky64tw" path="res://Scripts/OpeningDialog.gd" id="1_e0p1p"]
 [ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="2_kcq01"]
-[ext_resource type="PackedScene" uid="uid://1v3ei1qqyrks" path="res://Scenes/objects/fade.tscn" id="3_kcq01"]
 
 [node name="DialogManager" type="CanvasLayer" unique_id=672265344]
 process_mode = 3
@@ -18,7 +17,5 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="DialogBox" parent="." unique_id=1352251643 instance=ExtResource("2_kcq01")]
+textlines = Array[String]([])
 metadata/_edit_use_anchors_ = true
-
-[node name="Fade" parent="." unique_id=767754012 instance=ExtResource("3_kcq01")]
-visible = false

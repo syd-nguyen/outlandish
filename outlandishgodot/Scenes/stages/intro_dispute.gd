@@ -50,7 +50,6 @@ func _make_card(scene: PackedScene) -> Card:
 	var card := scene.instantiate() as Card
 	return card
 	
-
 func start_dialog(lines: Array[String]):
 	dialog_dimmer.visible = true
 	dialog_lines = lines

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bp264yvn3pj3t"]
+
+[ext_resource type="Script" uid="uid://bq7r1hd2s8imn" path="res://Scenes/cards/bribe_card.gd" id="1_pblvk"]
+[ext_resource type="Script" uid="uid://dkx2wef1lcm4q" path="res://Scenes/objects/card.gd" id="2_wkiof"]
+[ext_resource type="Texture2D" uid="uid://nocrtqebg6rt" path="res://Assets/Cards/bribe.png" id="3_pblvk"]
+
+[node name="BribeCard" type="Node2D" unique_id=1061483933]
+script = ExtResource("1_pblvk")
+
+[node name="Card" type="Node2D" parent="." unique_id=1905321585 node_paths=PackedStringArray("card_image")]
+script = ExtResource("2_wkiof")
+card_name = "hug"
+card_dice = Array[int]([10])
+card_image = NodePath("../CardImage")
+card_ability = "none"
+card_trait = "none"
+metadata/_custom_type_script = "uid://dkx2wef1lcm4q"
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=2022323866]
+position = Vector2(-4.7683716e-07, -9.536743e-07)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("3_pblvk")

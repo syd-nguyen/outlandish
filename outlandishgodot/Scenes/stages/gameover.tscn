@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bra4bu43vvofk"]
+
+[ext_resource type="Script" uid="uid://clqmnysbt38n" path="res://Scripts/stages/gameover.gd" id="1_ycyd3"]
+[ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="3_ah6lq"]
+
+[node name="Gameover" type="Node2D" unique_id=1420375547]
+script = ExtResource("1_ycyd3")
+
+[node name="Dialog" type="CanvasLayer" parent="." unique_id=1810243503]
+
+[node name="DialogBox" parent="Dialog" unique_id=1352251643 instance=ExtResource("3_ah6lq")]

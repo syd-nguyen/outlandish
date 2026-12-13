@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://drnyf5xxa56gx"]
+
+[ext_resource type="Script" uid="uid://cy2vvw8e8e6x8" path="res://Scripts/stages/victory.gd" id="1_2doqe"]
+[ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="1_j5opd"]
+
+[node name="Victory" type="Node2D" unique_id=4276471]
+script = ExtResource("1_2doqe")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2109036716]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=617850048]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("1_j5opd")]

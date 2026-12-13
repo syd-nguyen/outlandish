@@ -1,4 +1,3 @@
-class Dialog
 extends Node2D
 
 @onready var dialog_box: Control = $DialogBox
