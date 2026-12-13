@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://w32bodoedc5m"]
+
+[ext_resource type="Script" uid="uid://tjcgij1aixfa" path="res://Scripts/stages/markus_dispute.gd" id="1_0tpxf"]
+[ext_resource type="Texture2D" uid="uid://dpr6l6dgn6ysb" path="res://Assets/Icons/A.png" id="2_egc11"]
+[ext_resource type="Texture2D" uid="uid://chjabxmgahfg8" path="res://Assets/Icons/X.png" id="3_t5olq"]
+[ext_resource type="Texture2D" uid="uid://dqi8knnp44o6g" path="res://Assets/Icons/Y.png" id="4_pwnnv"]
+[ext_resource type="Texture2D" uid="uid://yp0ondnxfc6t" path="res://Assets/Icons/B.png" id="5_8y0pr"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="6_g78iw"]
+[ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/character.gd" id="7_nhllb"]
+[ext_resource type="Texture2D" uid="uid://ddarafrtcr1ia" path="res://Assets/Characters/beartall.png" id="8_ag5si"]
+[ext_resource type="Texture2D" uid="uid://cefrc8flss0y2" path="res://Assets/Characters/bearsmall.png" id="9_ve2l7"]
+[ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="10_xb06f"]
+[ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="11_8275n"]
+[ext_resource type="Texture2D" uid="uid://btnukk5dvl4tc" path="res://Assets/Stages/intro_dispute_bg.png" id="12_2sssc"]
+[ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="13_kp77e"]
+[ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="14_n1yac"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ag5si")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ve2l7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
+[node name="MarkusDispute" type="Node2D" unique_id=1688112110]
+script = ExtResource("1_0tpxf")
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=1055756269]
+
+[node name="ControlText" type="Label" parent="Controls" unique_id=43044004]
+offset_left = 74.0
+offset_top = 53.999996
+offset_right = 1335.0
+offset_bottom = 73.0
+text = "bumpers to go through hand                 to change active hand                to bring current card to front                to move cards                to submit cards to play"
+metadata/_edit_use_anchors_ = true
+
+[node name="A" type="Sprite2D" parent="Controls" unique_id=74125320]
+position = Vector2(939, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_egc11")
+
+[node name="X" type="Sprite2D" parent="Controls" unique_id=1755030375]
+position = Vector2(354, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_t5olq")
+
+[node name="Y" type="Sprite2D" parent="Controls" unique_id=217605683]
+position = Vector2(613, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_pwnnv")
+
+[node name="B" type="Sprite2D" parent="Controls" unique_id=495215702]
+position = Vector2(1125, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_8y0pr")
+
+[node name="Hand" parent="." unique_id=296809752 instance=ExtResource("6_g78iw")]
+position = Vector2(720, 2700)
+hand_radius = 2000
+
+[node name="ToPlay" parent="." unique_id=964674840 instance=ExtResource("6_g78iw")]
+position = Vector2(720, 2300)
+hand_radius = 2000
+
+[node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
+script = ExtResource("7_nhllb")
+max_health = 20
+
+[node name="HealthBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
+offset_left = 76.0
+offset_top = 228.0
+offset_right = 125.0
+offset_bottom = 473.0
+max_value = 20.0
+value = 20.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opponent" unique_id=698930018]
+position = Vector2(231.00002, 327)
+scale = Vector2(0.10644534, 0.10888675)
+sprite_frames = SubResource("SpriteFrames_sxepx")
+frame = 1
+frame_progress = 0.74722075
+
+[node name="Player" type="Node2D" parent="." unique_id=55106187]
+script = ExtResource("7_nhllb")
+
+[node name="HealthBar" type="ProgressBar" parent="Player" unique_id=1877970589]
+offset_left = 1308.0
+offset_top = 208.0
+offset_right = 1359.0
+offset_bottom = 479.0
+max_value = 50.0
+value = 50.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=117919769]
+position = Vector2(1210, 333)
+scale = Vector2(0.1157227, 0.11132814)
+sprite_frames = SubResource("SpriteFrames_sxepx")
+frame = 1
+frame_progress = 0.74722075
+
+[node name="DrawDeck" type="Node2D" parent="." unique_id=216120852]
+position = Vector2(126, 672)
+script = ExtResource("10_xb06f")
+metadata/_custom_type_script = "uid://cex53fkikl4o3"
+
+[node name="DiscardDeck" type="Node2D" parent="." unique_id=4900828]
+position = Vector2(1320, 672)
+script = ExtResource("10_xb06f")
+metadata/_custom_type_script = "uid://cex53fkikl4o3"
+
+[node name="CurrentDeckText" type="Label" parent="." unique_id=2140676801]
+visible = false
+offset_left = 59.0
+offset_top = 157.0
+offset_right = 166.0
+offset_bottom = 194.0
+text = "current deck
+"
+
+[node name="CurrentTurnText" type="Label" parent="." unique_id=1520377679]
+visible = false
+offset_left = 64.0
+offset_top = 178.0
+offset_right = 171.0
+offset_bottom = 215.0
+text = "current turn
+"
+
+[node name="GameController" type="Node2D" parent="." unique_id=1783677214]
+script = ExtResource("11_8275n")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=32703757]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1168533157]
+offset_right = 1441.0
+offset_bottom = 811.0
+texture = ExtResource("12_2sssc")
+expand_mode = 3
+
+[node name="Notif" parent="." unique_id=456226567 instance=ExtResource("13_kp77e")]
+position = Vector2(-3, -1)
+
+[node name="Dialog" type="CanvasLayer" parent="." unique_id=1222134178]
+
+[node name="DialogDimmer" type="ColorRect" parent="Dialog" unique_id=45115882]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.11, 0.11, 0.5764706)
+
+[node name="DialogBox" parent="Dialog" unique_id=1352251643 instance=ExtResource("14_n1yac")]
+metadata/_edit_use_anchors_ = true
