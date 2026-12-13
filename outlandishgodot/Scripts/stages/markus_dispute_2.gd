@@ -1,8 +1,14 @@
 extends Node2D
 
-@onready var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
+@export var winscene: String = "res://Scenes/stages/markus_victory.tscn"
+@export var onwin: Array[String] = []
+@export var lines_for_dialog: Array[String] = []
+@export var oppmaxhealth: int = 40
+@export var hand_limit: int = 3
+@export var toplay_limit: int = 2
 
 @onready var notifs = $Notif
+@onready var dialog_box = $CanvasLayer/DialogBox
 
 @onready var hand: Hand = $Hand
 @onready var toplay: Hand = $ToPlay
@@ -22,25 +28,15 @@ extends Node2D
 var current_cards: aDeck 
 var non_current_cards: aDeck
 
-var in_dialog: bool = true
-var dialog_lines: Array[String] = []
-var current_line_index: int = 0
-var dialog_is_done: bool = false
-var typing_speed: float = 15
-var typing_time: float
-
-var hand_limit = 3
-var toplay_limit = 1
-@export var onwin: Array[String] = []
-
 # ----- ready, process, and input -----
 
 func _ready():
-	$CanvasLayer/DialogBox.grab_focus()
-	
+	dialog_box.set_active(true)
+	dialog_box.start_dialog(lines_for_dialog)
+	dialog_box.grab_focus()	
 	player_sprite.flip_h = true
+	opponent.max_health = oppmaxhealth
 	
-	in_dialog = true
 	for card_name in Global.player_deck_owned:
 		var card_scene = Global.card_options[card_name]
 		drawDeck.add_card(make_card(card_scene))
@@ -55,7 +51,7 @@ func _ready():
 	game_controller.current_state = GameController.GameState.PLAYER_TURN
 	
 func _process(_delta):	
-	if not in_dialog:
+	if dialog_box.not_active():
 		player_sprite.play("default")
 		opponent_sprite.play("default")
 	
@@ -176,7 +172,7 @@ func handle_victory():
 	game_controller.current_state = GameController.GameState.VICTORY
 	notifs.show_notif("VICTORY!!")
 	Global.player_deck_owned += onwin
-	get_tree().change_scene_to_file("res://Scenes/stages/markus_victory.tscn")
+	get_tree().change_scene_to_file(winscene)
 	
 	
 func handle_defeat():

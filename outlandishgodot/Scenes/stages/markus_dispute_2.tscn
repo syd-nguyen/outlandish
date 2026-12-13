@@ -103,7 +103,10 @@ animations = [{
 
 [node name="MarkusDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_56luc")
-onwin = Array[String](["hug", "hug", "bribe", "bribe"])
+onwin = Array[String](["hug", "hug", "hug"])
+lines_for_dialog = Array[String](["this is markus dialog", "best of luck !"])
+oppmaxhealth = 20
+toplay_limit = 1
 
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1055756269]
 
@@ -228,3 +231,4 @@ position = Vector2(-3, -1)
 
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("14_56luc")]
 changeto = ""
+auto_start = false

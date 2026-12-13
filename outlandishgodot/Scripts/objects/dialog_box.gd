@@ -1,7 +1,7 @@
 extends Control
 
 @export var textlines: Array[String] = ['this is dialogue']
-
+@export var auto_start: bool = true
 @onready var dialog_text: Label = $DialogText
 @onready var advance_icon: TextureRect = $AdvanceIcon
 
@@ -15,7 +15,8 @@ var typing_time: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	start_dialog(textlines)
+	if auto_start:
+		start_dialog(textlines)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

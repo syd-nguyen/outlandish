@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://cpc4vjp7l5gws"]
+
+[ext_resource type="Script" uid="uid://k78al6xg4033" path="res://Scripts/stages/danny_dispute.gd" id="1_o06d7"]
+[ext_resource type="Texture2D" uid="uid://dpr6l6dgn6ysb" path="res://Assets/Icons/A.png" id="2_gxsny"]
+[ext_resource type="Texture2D" uid="uid://chjabxmgahfg8" path="res://Assets/Icons/X.png" id="3_hqix7"]
+[ext_resource type="Texture2D" uid="uid://dqi8knnp44o6g" path="res://Assets/Icons/Y.png" id="4_bt7an"]
+[ext_resource type="Texture2D" uid="uid://yp0ondnxfc6t" path="res://Assets/Icons/B.png" id="5_fxt35"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="6_ug4ix"]
+[ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/character.gd" id="7_hffeu"]
+[ext_resource type="Texture2D" uid="uid://d2tyviomn45ua" path="res://Assets/Characters/markus_spritesheet.png" id="8_ovbbr"]
+[ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/Characters/player_spritesheet.png" id="9_si0dc"]
+[ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="10_h47ug"]
+[ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="11_mxo74"]
+[ext_resource type="Texture2D" uid="uid://btnukk5dvl4tc" path="res://Assets/Stages/intro_dispute_bg.png" id="12_g3n7p"]
+[ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="13_nkpgb"]
+[ext_resource type="PackedScene" uid="uid://du1oy3c0xc1nn" path="res://Scenes/objects/a_dialog_box.tscn" id="14_ns10k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5olq"]
+atlas = ExtResource("8_ovbbr")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwnnv"]
+atlas = ExtResource("8_ovbbr")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y0pr"]
+atlas = ExtResource("8_ovbbr")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g78iw"]
+atlas = ExtResource("8_ovbbr")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhllb"]
+atlas = ExtResource("8_ovbbr")
+region = Rect2(1600, 0, 400, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5olq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwnnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y0pr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g78iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhllb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag5si"]
+atlas = ExtResource("9_si0dc")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ve2l7"]
+atlas = ExtResource("9_si0dc")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xb06f"]
+atlas = ExtResource("9_si0dc")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8275n"]
+atlas = ExtResource("9_si0dc")
+region = Rect2(1200, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sssc"]
+atlas = ExtResource("9_si0dc")
+region = Rect2(1600, 0, 400, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlrdm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag5si")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ve2l7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xb06f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8275n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sssc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="DannyDispute" type="Node2D" unique_id=1688112110]
+script = ExtResource("1_o06d7")
+winscene = "res://Scenes/stages/danny_victory.tscn"
+onwin = Array[String](["bribe", "bribe", "hug"])
+lines_for_dialog = Array[String](["this is danny dialog", "more danny dialog"])
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=1055756269]
+
+[node name="ControlText" type="Label" parent="Controls" unique_id=43044004]
+offset_left = 74.0
+offset_top = 53.999996
+offset_right = 1335.0
+offset_bottom = 73.0
+text = "bumpers to go through hand                 to change active hand                to bring current card to front                to move cards                to submit cards to play"
+metadata/_edit_use_anchors_ = true
+
+[node name="A" type="Sprite2D" parent="Controls" unique_id=74125320]
+position = Vector2(939, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_gxsny")
+
+[node name="X" type="Sprite2D" parent="Controls" unique_id=1755030375]
+position = Vector2(354, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_hqix7")
+
+[node name="Y" type="Sprite2D" parent="Controls" unique_id=217605683]
+position = Vector2(613, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_bt7an")
+
+[node name="B" type="Sprite2D" parent="Controls" unique_id=495215702]
+position = Vector2(1125, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_fxt35")
+
+[node name="Hand" parent="." unique_id=296809752 instance=ExtResource("6_ug4ix")]
+position = Vector2(720, 2700)
+hand_radius = 2000
+
+[node name="ToPlay" parent="." unique_id=964674840 instance=ExtResource("6_ug4ix")]
+position = Vector2(720, 2300)
+hand_radius = 2000
+
+[node name="Opponent" type="Node2D" parent="." unique_id=1599396682]
+script = ExtResource("7_hffeu")
+max_health = 20
+
+[node name="HealthBar" type="ProgressBar" parent="Opponent" unique_id=317223582]
+offset_left = 76.0
+offset_top = 228.0
+offset_right = 125.0
+offset_bottom = 473.0
+max_value = 20.0
+value = 20.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Opponent" unique_id=698930018]
+position = Vector2(231.00002, 327)
+scale = Vector2(0.5, 0.514)
+sprite_frames = SubResource("SpriteFrames_sxepx")
+frame_progress = 0.74722075
+
+[node name="Player" type="Node2D" parent="." unique_id=55106187]
+script = ExtResource("7_hffeu")
+
+[node name="HealthBar" type="ProgressBar" parent="Player" unique_id=1877970589]
+offset_left = 1308.0
+offset_top = 208.0
+offset_right = 1359.0
+offset_bottom = 479.0
+max_value = 50.0
+value = 50.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2004237752]
+position = Vector2(1170, 327)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qlrdm")
+
+[node name="DrawDeck" type="Node2D" parent="." unique_id=216120852]
+position = Vector2(126, 672)
+script = ExtResource("10_h47ug")
+metadata/_custom_type_script = "uid://cex53fkikl4o3"
+
+[node name="DiscardDeck" type="Node2D" parent="." unique_id=4900828]
+position = Vector2(1320, 672)
+script = ExtResource("10_h47ug")
+metadata/_custom_type_script = "uid://cex53fkikl4o3"
+
+[node name="CurrentDeckText" type="Label" parent="." unique_id=2140676801]
+visible = false
+offset_left = 59.0
+offset_top = 157.0
+offset_right = 166.0
+offset_bottom = 194.0
+text = "current deck
+"
+
+[node name="CurrentTurnText" type="Label" parent="." unique_id=1520377679]
+visible = false
+offset_left = 64.0
+offset_top = 178.0
+offset_right = 171.0
+offset_bottom = 215.0
+text = "current turn
+"
+
+[node name="GameController" type="Node2D" parent="." unique_id=1783677214]
+script = ExtResource("11_mxo74")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=32703757]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1168533157]
+offset_right = 1441.0
+offset_bottom = 811.0
+texture = ExtResource("12_g3n7p")
+expand_mode = 3
+
+[node name="Notif" parent="." unique_id=456226567 instance=ExtResource("13_nkpgb")]
+position = Vector2(-3, -1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=760601548]
+
+[node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("14_ns10k")]
+changeto = ""
+auto_start = false

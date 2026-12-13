@@ -2,7 +2,7 @@ extends Control
 
 @export var textlines: Array[String] = ['this is dialogue']
 @export var changeto: String = "res://Scenes/stages/demo.tscn"
-
+@export var auto_start: bool = true
 @onready var dialog_text: Label = $DialogText
 @onready var advance_icon: TextureRect = $AdvanceIcon
 
@@ -17,7 +17,8 @@ var typing_time: float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	start_dialog(textlines)
+	if auto_start:
+		start_dialog(textlines)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -58,9 +59,16 @@ func advance_dialog():
 	else:
 		get_tree().paused = false
 		self.visible = false
+		set_active(false)
 		if changeto != "":
 			get_tree().change_scene_to_file(changeto)
 
+func not_active():
+	return not active
+	
+func set_textlines(lines: Array[String]):
+	self.textlines = lines
+	
 func show_advance_icon_if_applicable():
 	if dialog_is_done:
 		advance_icon.visible = true
