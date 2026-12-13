@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bq7r1hd2s8imn" path="res://Scenes/cards/bribe_card.gd" id="1_pblvk"]
 [ext_resource type="Script" uid="uid://dkx2wef1lcm4q" path="res://Scenes/objects/card.gd" id="2_wkiof"]
-[ext_resource type="Texture2D" uid="uid://nocrtqebg6rt" path="res://Assets/Cards/bribe.png" id="3_pblvk"]
+[ext_resource type="Texture2D" uid="uid://5uc3cpcqm1aj" path="res://Assets/Cards/bribe_pixel.png" id="3_pblvk"]
 
 [node name="BribeCard" type="Node2D" unique_id=1061483933]
 script = ExtResource("1_pblvk")

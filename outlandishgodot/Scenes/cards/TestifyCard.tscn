@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://duledopwqg1bi"]
+
+[ext_resource type="Script" uid="uid://bl5j7ha7ps3cq" path="res://Scenes/cards/testify_card.gd" id="1_2axct"]
+[ext_resource type="Script" uid="uid://dkx2wef1lcm4q" path="res://Scenes/objects/card.gd" id="2_5376s"]
+[ext_resource type="Texture2D" uid="uid://cvoxsj3wtgtn" path="res://Assets/Cards/testify_pixel.png" id="3_2axct"]
+
+[node name="TestifyCard" type="Node2D" unique_id=1061483933 node_paths=PackedStringArray("card_image")]
+script = ExtResource("1_2axct")
+card_name = "testify"
+card_dice = Array[int]([4])
+card_dice_dmg = Array[int]([1, 0])
+card_image = NodePath("CardImage")
+
+[node name="Card" type="Node2D" parent="." unique_id=1905321585 node_paths=PackedStringArray("card_image")]
+script = ExtResource("2_5376s")
+card_name = "testify"
+card_dice = Array[int]([4])
+card_dice_dmg = Array[int]([1, 0])
+card_image = NodePath("../CardImage")
+card_ability = "none"
+card_trait = "none"
+metadata/_custom_type_script = "uid://dkx2wef1lcm4q"
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=2022323866]
+position = Vector2(-4.7683716e-07, -9.536743e-07)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("3_2axct")

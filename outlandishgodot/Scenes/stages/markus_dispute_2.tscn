@@ -103,7 +103,7 @@ animations = [{
 
 [node name="MarkusDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_56luc")
-onwin = Array[String](["hug", "hug", "hug"])
+onwin = Array[String](["hug", "roast", "roast"])
 lines_for_dialog = Array[String](["this is markus dialog", "best of luck !"])
 oppmaxhealth = 20
 toplay_limit = 1
