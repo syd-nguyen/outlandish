@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddarafrtcr1ia"
-path="res://.godot/imported/beartall.png-7aacf72b12a43bcdec4ae1cfa4ca88fa.ctex"
+path="res://.godot/imported/beartall.png-7fb53b1392bb6b6c54450a2acd30a608.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/beartall.png"
-dest_files=["res://.godot/imported/beartall.png-7aacf72b12a43bcdec4ae1cfa4ca88fa.ctex"]
+source_file="res://Assets/characters/beartall.png"
+dest_files=["res://.godot/imported/beartall.png-7fb53b1392bb6b6c54450a2acd30a608.ctex"]
 
 [params]
 

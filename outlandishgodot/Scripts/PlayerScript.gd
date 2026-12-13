@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
+const SPEED = 120.0
 @onready var deck_owned: aDeck = $DeckOwned
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
