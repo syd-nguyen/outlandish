@@ -1,7 +1,7 @@
 extends Control
 
 @export var textlines: Array[String] = ['this is dialogue']
-@export var changeto: String
+@export var changeto: String = "res://Scenes/stages/demo.tscn"
 
 @onready var dialog_text: Label = $DialogText
 @onready var advance_icon: TextureRect = $AdvanceIcon
@@ -58,7 +58,8 @@ func advance_dialog():
 	else:
 		get_tree().paused = false
 		self.visible = false
-		get_tree().change_scene_to_file(changeto)
+		if changeto != "":
+			get_tree().change_scene_to_file(changeto)
 
 func show_advance_icon_if_applicable():
 	if dialog_is_done:

@@ -8,4 +8,4 @@ var card_options = {
 	"bribe": bribe_card_scene
 }
 
-var player_deck_owned: Array[String] = ["hug", "hug", "hug", "bribe", "bribe"]
+var player_deck_owned: Array[String] = ["hug", "hug", "hug"]

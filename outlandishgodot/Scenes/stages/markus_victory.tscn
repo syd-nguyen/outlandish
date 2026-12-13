@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://yjkogxfu20yc"]
+
+[ext_resource type="Script" uid="uid://bow36glf3m44l" path="res://Scripts/stages/markus_victory.gd" id="1_vyyar"]
+[ext_resource type="PackedScene" uid="uid://du1oy3c0xc1nn" path="res://Scenes/objects/a_dialog_box.tscn" id="2_k4u2w"]
+
+[node name="MarkusVictory" type="Node2D" unique_id=1208105016]
+script = ExtResource("1_vyyar")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1693048862]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1336252158]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38928655, 0.38928664, 0.38928658, 1)
+
+[node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("2_k4u2w")]
+textlines = Array[String](["you won the dispute !", "as a reward, you get some new cards", "while on the map", "press the dpad to view your deck", "congrats !"])
+changeto = "res://Scenes/stages/demo.tscn"
