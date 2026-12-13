@@ -3,7 +3,6 @@ extends CanvasLayer
 @onready var dialog_box: Control = $DialogBox
 @onready var dialog_text: Label = $DialogBox/DialogText
 @onready var advance_icon: TextureRect = $DialogBox/AdvanceIcon
-@onready var fade: CanvasLayer = $Fade
 @onready var intro_scene: PackedScene = preload("res://Scenes/stages/demo.tscn")
 
 var debug = false
@@ -62,15 +61,7 @@ func advance_dialog():
 	else:
 		get_tree().paused = false
 		dialog_box.visible = false
-		fade_to_next()
-		
-func fade_to_next():
-	# not sure why this isn't working nicely
-	#await fade.fade(1.0, 2.0).finished
-	#var intro = intro_scene.instantiate()
-	#add_child(intro)
-	#await fade.fade(0.0, 2.0).finished
-	get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
+		get_tree().change_scene_to_file("res://Scenes/stages/demo.tscn")
 
 func show_advance_icon_if_applicable():
 	if dialog_is_done:
@@ -80,7 +71,6 @@ func show_advance_icon_if_applicable():
 
 func _process (_delta):
 	show_advance_icon_if_applicable()
-	
 		
 		
 		
