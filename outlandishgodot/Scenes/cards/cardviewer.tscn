@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b5yych6anxn4w"]
+
+[ext_resource type="Script" uid="uid://bag03hsiwbdiv" path="res://Scripts/cardviewer.gd" id="1_00v8r"]
+[ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="2_00v8r"]
+[ext_resource type="Texture2D" uid="uid://dqi8knnp44o6g" path="res://Assets/Icons/Y.png" id="5_g77an"]
+[ext_resource type="Texture2D" uid="uid://de41g5xa1106a" path="res://Assets/Icons/dpad.png" id="6_05wph"]
+
+[node name="Cardviewer" type="Node2D" unique_id=928696072]
+script = ExtResource("1_00v8r")
+
+[node name="Hand" parent="." unique_id=296809752 instance=ExtResource("2_00v8r")]
+position = Vector2(720, 2500)
+hand_radius = 2000
+max_card_spread_angle = 10.0
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=407533835]
+
+[node name="ControlText" type="Label" parent="Controls" unique_id=1380902058]
+offset_left = 217.0
+offset_top = 53.999996
+offset_right = 1478.0
+offset_bottom = 73.0
+text = "bumpers to go through hand                                 to bring current card to front                               to exit"
+metadata/_edit_use_anchors_ = true
+
+[node name="Y" type="Sprite2D" parent="Controls" unique_id=1890129298]
+position = Vector2(576.00006, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_g77an")
+
+[node name="Dpad" type="Sprite2D" parent="Controls" unique_id=265538798]
+position = Vector2(972.0001, 62)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_05wph")
