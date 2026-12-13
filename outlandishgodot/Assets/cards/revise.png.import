@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwq36gr58no3a"
-path="res://.godot/imported/revise.png-0cb9d97efcda3bb0c465293d0bb2a6c7.ctex"
+path="res://.godot/imported/revise.png-d3ca15ea15cd2f389bc6a2dabae55f3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Cards/revise.png"
-dest_files=["res://.godot/imported/revise.png-0cb9d97efcda3bb0c465293d0bb2a6c7.ctex"]
+source_file="res://Assets/cards/revise.png"
+dest_files=["res://.godot/imported/revise.png-d3ca15ea15cd2f389bc6a2dabae55f3a.ctex"]
 
 [params]
 
