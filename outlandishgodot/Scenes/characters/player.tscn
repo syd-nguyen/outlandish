@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvkl4eb4jh3tn"]
 
 [ext_resource type="Script" uid="uid://djifadyy3hkm4" path="res://Scripts/PlayerScript.gd" id="1_v0iea"]
-[ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/Characters/player_spritesheet.png" id="2_5cv2o"]
+[ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/characters/player_spritesheet.png" id="2_5cv2o"]
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="3_5cv2o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tg0mb"]
@@ -109,7 +109,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(7.5, 13.5)
+size = Vector2(7.5, 9)
 
 [node name="player" type="CharacterBody2D" unique_id=265950687]
 script = ExtResource("1_v0iea")
@@ -122,7 +122,7 @@ animation = &"walk"
 frame_progress = 0.33732218
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2047855216]
-position = Vector2(-0.5, 7.5)
+position = Vector2(-0.5, 12)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_cvnsp")
 
