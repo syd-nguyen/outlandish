@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://yp0ondnxfc6t" path="res://Assets/Icons/B.png" id="5_nccn8"]
 [ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="6_kiipc"]
 [ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/character.gd" id="7_tpdop"]
-[ext_resource type="Texture2D" uid="uid://d2tyviomn45ua" path="res://Assets/characters/markus_spritesheet.png" id="8_klhp3"]
-[ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/characters/player_spritesheet.png" id="9_clbs5"]
+[ext_resource type="Texture2D" uid="uid://d2tyviomn45ua" path="res://Assets/Characters/markus_spritesheet.png" id="8_klhp3"]
+[ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/Characters/player_spritesheet.png" id="9_clbs5"]
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="10_6au6v"]
 [ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="11_00o1u"]
 [ext_resource type="Texture2D" uid="uid://btnukk5dvl4tc" path="res://Assets/Stages/intro_dispute_bg.png" id="12_l03sw"]
@@ -234,6 +234,7 @@ position = Vector2(-3, -1)
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("14_56luc")]
 changeto = ""
 auto_start = false
+is_skippable = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1672838513]
 stream = ExtResource("15_vdbte")

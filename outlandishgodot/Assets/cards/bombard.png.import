@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3iqcx5urgi5v"
-path="res://.godot/imported/bombard.png-e195f48395b451e6d9f27b5c83050a81.ctex"
+path="res://.godot/imported/bombard.png-72fe8bd2c13a32f18f3e2e9da0e05f35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/cards/bombard.png"
-dest_files=["res://.godot/imported/bombard.png-e195f48395b451e6d9f27b5c83050a81.ctex"]
+source_file="res://Assets/Cards/bombard.png"
+dest_files=["res://.godot/imported/bombard.png-72fe8bd2c13a32f18f3e2e9da0e05f35.ctex"]
 
 [params]
 

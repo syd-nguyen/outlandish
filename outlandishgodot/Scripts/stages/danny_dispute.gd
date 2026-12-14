@@ -94,8 +94,10 @@ func _input(event):
 			
 	# move current card to front with Y
 	elif event.is_action_pressed("view") and is_player_turn():
+		if current_cards.get_size() != 0:
 			current_cards.move_current_to_front()
 	elif event.is_action_released("view") and is_player_turn():
+		if current_cards.get_size() != 0:
 			current_cards.reset_ordering()
 		
 	# clear toplay cards with B

@@ -19,3 +19,4 @@ color = Color(1, 1, 1, 0)
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("2_smhpv")]
 textlines = Array[String](["game over", "restart ?"])
 changeto = "res://Scenes/mainmenu.tscn"
+is_skippable = true

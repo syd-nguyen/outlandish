@@ -6,6 +6,8 @@ extends Control
 @onready var dialog_text: Label = $DialogText
 @onready var advance_icon: TextureRect = $AdvanceIcon
 
+@export var is_skippable = false
+
 var active = false
 var dialog_lines: Array[String] = []
 var current_line_index: int = 0
@@ -41,7 +43,8 @@ func start_dialog(lines: Array[String]):
 	while dialog_text.visible_characters < dialog_text.get_total_character_count():
 		typing_time += get_process_delta_time()
 		dialog_text.visible_characters = typing_speed * typing_time as int
-		await get_tree().process_frame
+		if get_tree() != null:
+			await get_tree().process_frame
 	dialog_is_done = true
 	
 func advance_dialog():
@@ -54,7 +57,8 @@ func advance_dialog():
 		while dialog_text.visible_characters < dialog_text.get_total_character_count():
 			typing_time += get_process_delta_time()
 			dialog_text.visible_characters = typing_speed * typing_time as int
-			await get_tree().process_frame
+			if get_tree() != null:
+				await get_tree().process_frame
 		dialog_is_done = true
 	else:
 		get_tree().paused = false
@@ -77,6 +81,6 @@ func show_advance_icon_if_applicable():
 		
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("enter"):
-		if dialog_is_done:
+		if dialog_is_done or is_skippable:
 			advance_dialog()
 	

@@ -18,3 +18,4 @@ grow_vertical = 2
 
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("1_dxhqt")]
 textlines = Array[String](["welcome to a world worn and weathered", "it's been an age or so since the end of times", "the world as it was is gone", "and you miss it oh so dearly", "alas, the sheltered insist on staying in", "any claims you make, they dismiss as outlandish", "but the truth is that the outlands are calling", "it is time to begin again .", "start by using the left joystick to move", "find markus who's wearing blue / teal", "begin ."])
+is_skippable = true

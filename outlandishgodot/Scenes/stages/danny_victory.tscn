@@ -18,3 +18,4 @@ color = Color(0.38928655, 0.38928664, 0.38928658, 1)
 
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("2_45yx7")]
 textlines = Array[String](["you won the dispute against danny !", "as a reward, you get some new cards again", "wonderful job .", "finally, find elaine who's wearing purple", "convince her and you finally have enough people", "you can venture into the outlands !", "go go go !!"])
+is_skippable = true

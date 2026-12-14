@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2ux3bucpm4wc"
-path="res://.godot/imported/danny_spritesheet.png-28250e8fb20e4feee0ebf45767cef93a.ctex"
+path="res://.godot/imported/danny_spritesheet.png-9cb1db46b005c2fa20e0ae48af9b2db7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/characters/danny_spritesheet.png"
-dest_files=["res://.godot/imported/danny_spritesheet.png-28250e8fb20e4feee0ebf45767cef93a.ctex"]
+source_file="res://Assets/Characters/danny_spritesheet.png"
+dest_files=["res://.godot/imported/danny_spritesheet.png-9cb1db46b005c2fa20e0ae48af9b2db7.ctex"]
 
 [params]
 

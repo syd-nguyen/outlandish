@@ -30,7 +30,8 @@ func increment_selection(change: String):
 	reposition_cards()
 	
 func move_current_to_front():
-	hand[current_selected_card_index].z_index = 999
+	if hand.size() != 0:
+		hand[current_selected_card_index].z_index = 999
 
 func reset_ordering():
 	if hand.size() != 0:
