@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c43it0d0g61cb"
-path="res://.godot/imported/markus_spritesheet_left.png-ade77b771a64f71faab41c237bfea0e9.ctex"
+path="res://.godot/imported/markus_spritesheet_left.png-83d46e87f692950e9f8fbce935a9f873.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/markus_spritesheet_left.png"
-dest_files=["res://.godot/imported/markus_spritesheet_left.png-ade77b771a64f71faab41c237bfea0e9.ctex"]
+source_file="res://Assets/characters/markus_spritesheet_left.png"
+dest_files=["res://.godot/imported/markus_spritesheet_left.png-83d46e87f692950e9f8fbce935a9f873.ctex"]
 
 [params]
 

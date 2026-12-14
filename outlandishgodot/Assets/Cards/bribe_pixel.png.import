@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5uc3cpcqm1aj"
-path="res://.godot/imported/bribe_pixel.png-3bc4c6284c87e4be43bb7f1b548e5a24.ctex"
+path="res://.godot/imported/bribe_pixel.png-a576f75de35f4640d6fb8bda0f8bb750.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Cards/bribe_pixel.png"
-dest_files=["res://.godot/imported/bribe_pixel.png-3bc4c6284c87e4be43bb7f1b548e5a24.ctex"]
+source_file="res://Assets/cards/bribe_pixel.png"
+dest_files=["res://.godot/imported/bribe_pixel.png-a576f75de35f4640d6fb8bda0f8bb750.ctex"]
 
 [params]
 

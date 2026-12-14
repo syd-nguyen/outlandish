@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c71j7vsu6rgfe"
-path="res://.godot/imported/hug_pixel.png-f12633eeb80d402527faa5efe0979e68.ctex"
+path="res://.godot/imported/hug_pixel.png-488c8165f934e2314833f587bbe09a17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Cards/hug_pixel.png"
-dest_files=["res://.godot/imported/hug_pixel.png-f12633eeb80d402527faa5efe0979e68.ctex"]
+source_file="res://Assets/cards/hug_pixel.png"
+dest_files=["res://.godot/imported/hug_pixel.png-488c8165f934e2314833f587bbe09a17.ctex"]
 
 [params]
 

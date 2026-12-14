@@ -23,7 +23,8 @@ func _ready() -> void:
 
 func _on_npc_interacted(npc: NPC) -> void:
 	if npc.npc_data:
-		get_tree().change_scene_to_file(npc.npc_data.dispute_scene)
+		if npc.npc_data.threshold <= Global.disputes_won.size():
+			get_tree().change_scene_to_file(npc.npc_data.dispute_scene)
 	#var player := get_tree().get_first_node_in_group("player")
 	#if player and player.has_method("start_interaction"):
 	#	player.start_interaction()
