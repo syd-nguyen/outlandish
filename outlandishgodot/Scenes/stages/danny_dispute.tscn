@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://yp0ondnxfc6t" path="res://Assets/Icons/B.png" id="5_fxt35"]
 [ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="6_ug4ix"]
 [ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/character.gd" id="7_hffeu"]
-[ext_resource type="Texture2D" uid="uid://d2tyviomn45ua" path="res://Assets/Characters/markus_spritesheet.png" id="8_ovbbr"]
+[ext_resource type="Texture2D" uid="uid://c2ux3bucpm4wc" path="res://Assets/Characters/danny_spritesheet.png" id="8_o06d7"]
 [ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/Characters/player_spritesheet.png" id="9_si0dc"]
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="10_h47ug"]
 [ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="11_mxo74"]
@@ -15,43 +15,43 @@
 [ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="13_nkpgb"]
 [ext_resource type="PackedScene" uid="uid://du1oy3c0xc1nn" path="res://Scenes/objects/a_dialog_box.tscn" id="14_ns10k"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t5olq"]
-atlas = ExtResource("8_ovbbr")
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxsny"]
+atlas = ExtResource("8_o06d7")
 region = Rect2(0, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pwnnv"]
-atlas = ExtResource("8_ovbbr")
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqix7"]
+atlas = ExtResource("8_o06d7")
 region = Rect2(400, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8y0pr"]
-atlas = ExtResource("8_ovbbr")
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt7an"]
+atlas = ExtResource("8_o06d7")
 region = Rect2(800, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g78iw"]
-atlas = ExtResource("8_ovbbr")
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxt35"]
+atlas = ExtResource("8_o06d7")
 region = Rect2(1200, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nhllb"]
-atlas = ExtResource("8_ovbbr")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug4ix"]
+atlas = ExtResource("8_o06d7")
 region = Rect2(1600, 0, 400, 400)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t5olq")
+"texture": SubResource("AtlasTexture_gxsny")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pwnnv")
+"texture": SubResource("AtlasTexture_hqix7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8y0pr")
+"texture": SubResource("AtlasTexture_bt7an")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_g78iw")
+"texture": SubResource("AtlasTexture_fxt35")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nhllb")
+"texture": SubResource("AtlasTexture_ug4ix")
 }],
 "loop": 1,
 "name": &"default",
@@ -104,8 +104,9 @@ animations = [{
 [node name="DannyDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_o06d7")
 winscene = "res://Scenes/stages/danny_victory.tscn"
-onwin = Array[String](["bribe", "bribe", "hug"])
-lines_for_dialog = Array[String](["this is danny dialog", "more danny dialog"])
+onwin = Array[String](["bribe", "testify", "testify", "testify", "hug"])
+lines_for_dialog = Array[String](["you're now disputing with danny", "he has more skepticism than markus", "so use your new cards wisely", "now you can also play up to two cards per turn", "godspeed !!"])
+oppdmg = 7
 
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1055756269]
 
@@ -216,6 +217,7 @@ script = ExtResource("11_mxo74")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=32703757]
 layer = -10
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=1168533157]
 offset_right = 1441.0

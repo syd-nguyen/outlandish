@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://yp0ondnxfc6t" path="res://Assets/Icons/B.png" id="5_ihjwq"]
 [ext_resource type="PackedScene" uid="uid://ba0gcbg6n0e8i" path="res://Scenes/objects/Hand.tscn" id="6_471my"]
 [ext_resource type="Script" uid="uid://dor7fqwtlumwa" path="res://Scenes/stages/character.gd" id="7_ed582"]
-[ext_resource type="Texture2D" uid="uid://d2tyviomn45ua" path="res://Assets/Characters/markus_spritesheet.png" id="8_440tu"]
+[ext_resource type="Texture2D" uid="uid://cas1rv03f4jrg" path="res://Assets/Characters/marcie_spritesheet.png" id="8_ted20"]
 [ext_resource type="Texture2D" uid="uid://docbj4cgeg2ra" path="res://Assets/Characters/player_spritesheet.png" id="9_gxgda"]
 [ext_resource type="Script" uid="uid://cex53fkikl4o3" path="res://Scenes/objects/a_deck.gd" id="10_yg6kr"]
 [ext_resource type="Script" uid="uid://c1nrformh2rmq" path="res://Scripts/objects/game_controller.gd" id="11_skh4n"]
@@ -15,43 +15,43 @@
 [ext_resource type="PackedScene" uid="uid://d1s8mctv1d0ya" path="res://Scenes/objects/notif.tscn" id="13_objsj"]
 [ext_resource type="PackedScene" uid="uid://du1oy3c0xc1nn" path="res://Scenes/objects/a_dialog_box.tscn" id="14_a4eyi"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t5olq"]
-atlas = ExtResource("8_440tu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwt0x"]
+atlas = ExtResource("8_ted20")
 region = Rect2(0, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pwnnv"]
-atlas = ExtResource("8_440tu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_u48vr"]
+atlas = ExtResource("8_ted20")
 region = Rect2(400, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8y0pr"]
-atlas = ExtResource("8_440tu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxpm8"]
+atlas = ExtResource("8_ted20")
 region = Rect2(800, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g78iw"]
-atlas = ExtResource("8_440tu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihjwq"]
+atlas = ExtResource("8_ted20")
 region = Rect2(1200, 0, 400, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nhllb"]
-atlas = ExtResource("8_440tu")
+[sub_resource type="AtlasTexture" id="AtlasTexture_471my"]
+atlas = ExtResource("8_ted20")
 region = Rect2(1600, 0, 400, 400)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxepx"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t5olq")
+"texture": SubResource("AtlasTexture_nwt0x")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pwnnv")
+"texture": SubResource("AtlasTexture_u48vr")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8y0pr")
+"texture": SubResource("AtlasTexture_oxpm8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_g78iw")
+"texture": SubResource("AtlasTexture_ihjwq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nhllb")
+"texture": SubResource("AtlasTexture_471my")
 }],
 "loop": 1,
 "name": &"default",
@@ -104,10 +104,11 @@ animations = [{
 [node name="ElaineDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_ted20")
 winscene = "res://Scenes/stages/elaine_victory.tscn"
-onwin = Array[String](["bribe", "bribe", "bribe"])
-lines_for_dialog = Array[String](["this is elaine dialog", "more elaine dialog"])
-oppmaxhealth = 60
-oppdmg = 8
+onwin = Array[String](["testify", "testify", "testify"])
+lines_for_dialog = Array[String](["you're now disputing with elaine", "her skepticism is higher than danny's", "and you can only play one card at a time", "good luck !"])
+oppmaxhealth = 50
+oppdmg = 3
+toplay_limit = 1
 
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1055756269]
 
@@ -218,6 +219,7 @@ script = ExtResource("11_skh4n")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=32703757]
 layer = -10
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=1168533157]
 offset_right = 1441.0

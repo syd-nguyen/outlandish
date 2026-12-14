@@ -17,4 +17,5 @@ grow_vertical = 2
 color = Color(0.38928655, 0.38928664, 0.38928658, 1)
 
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("2_agtqj")]
-textlines = Array[String](["you won the dispute against elaine !", "as a reward, you get some new cards", "congrats !"])
+textlines = Array[String](["you won the dispute against elaine !", "you venture into the outlands", "with markus, danny, and elaine", "the world begins anew", "congratulations ."])
+changeto = "res://Scenes/mainmenu.tscn"

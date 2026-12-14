@@ -17,4 +17,4 @@ grow_vertical = 2
 color = Color(0.38928655, 0.38928664, 0.38928658, 1)
 
 [node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("2_k4u2w")]
-textlines = Array[String](["you won the dispute !", "as a reward, you get some new cards", "while on the map", "press the dpad to view your deck", "congrats !"])
+textlines = Array[String](["you won the dispute !", "as a reward, you get some new cards", "while on the map", "press the dpad to view your deck", "congratulations .", "now go find danny who's wearing orange", "go now ."])

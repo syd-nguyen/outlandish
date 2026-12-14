@@ -178,7 +178,7 @@ func handle_victory():
 func handle_defeat():
 	game_controller.current_state = GameController.GameState.GAMEOVER
 	notifs.show_notif("GAME OVER.")
-	await get_tree().create_time(1.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	get_tree().change_scene_to_file("res://Scenes/stages/gameover.tscn")
 	
 	

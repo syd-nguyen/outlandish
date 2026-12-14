@@ -103,8 +103,8 @@ animations = [{
 
 [node name="MarkusDispute" type="Node2D" unique_id=1688112110]
 script = ExtResource("1_56luc")
-onwin = Array[String](["hug", "roast", "roast"])
-lines_for_dialog = Array[String](["this is markus dialog", "best of luck !"])
+onwin = Array[String](["hug", "roast", "roast", "hug", "bribe"])
+lines_for_dialog = Array[String](["you've entered a dispute", "your goal is to convince markus", "that the outlands are worth adventuring into", "use your cards to wear down his skeptibility", "but ! you have to do so", "before he wears down your credibility", "the cards below are your hand", "your hand limit right now is 3", "the cards above will be played", "the cards to the left will be your draw pile", "and your discard will be on the right", "the controls are along the top", "and the top right will tell you when things happen", "your deck right now is only hug cards", "which let you roll a d10", "if you roll 2+, you'll do the damage that you roll", "no damage will be done otherwise", "that should be enough to get you started", "good luck and godspeed !!"])
 oppmaxhealth = 20
 toplay_limit = 1
 
@@ -217,6 +217,7 @@ script = ExtResource("11_00o1u")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=32703757]
 layer = -10
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=1168533157]
 offset_right = 1441.0

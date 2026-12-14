@@ -1,11 +1,21 @@
 [gd_scene format=3 uid="uid://bra4bu43vvofk"]
 
 [ext_resource type="Script" uid="uid://clqmnysbt38n" path="res://Scripts/stages/gameover.gd" id="1_ycyd3"]
-[ext_resource type="PackedScene" uid="uid://dgvu3dd8mars5" path="res://Scenes/objects/dialog_box.tscn" id="3_ah6lq"]
+[ext_resource type="PackedScene" uid="uid://du1oy3c0xc1nn" path="res://Scenes/objects/a_dialog_box.tscn" id="2_smhpv"]
 
 [node name="Gameover" type="Node2D" unique_id=1420375547]
 script = ExtResource("1_ycyd3")
 
-[node name="Dialog" type="CanvasLayer" parent="." unique_id=1810243503]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=182118724]
 
-[node name="DialogBox" parent="Dialog" unique_id=1352251643 instance=ExtResource("3_ah6lq")]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=369618353]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="DialogBox" parent="CanvasLayer" unique_id=1352251643 instance=ExtResource("2_smhpv")]
+textlines = Array[String](["game over", "restart ?"])
+changeto = "res://Scenes/mainmenu.tscn"
