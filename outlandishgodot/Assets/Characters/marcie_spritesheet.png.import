@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cas1rv03f4jrg"
-path="res://.godot/imported/marcie_spritesheet.png-7ac18183e01a08a8109f7f066392f8ee.ctex"
+path="res://.godot/imported/marcie_spritesheet.png-2a1976f8d7afa73c3c92294ca8dde1cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/marcie_spritesheet.png"
-dest_files=["res://.godot/imported/marcie_spritesheet.png-7ac18183e01a08a8109f7f066392f8ee.ctex"]
+source_file="res://Assets/characters/marcie_spritesheet.png"
+dest_files=["res://.godot/imported/marcie_spritesheet.png-2a1976f8d7afa73c3c92294ca8dde1cc.ctex"]
 
 [params]
 

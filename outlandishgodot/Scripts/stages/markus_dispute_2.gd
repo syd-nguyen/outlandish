@@ -172,6 +172,8 @@ func handle_victory():
 	game_controller.current_state = GameController.GameState.VICTORY
 	notifs.show_notif("VICTORY!!")
 	Global.player_deck_owned += onwin
+	if not Global.disputes_won.has("markus"):
+		Global.disputes_won.append("markus")
 	get_tree().change_scene_to_file(winscene)
 	
 	
