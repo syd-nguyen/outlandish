@@ -3,9 +3,11 @@ extends Node2D
 var area_active = false
 
 func _input(event):
-	if event.is_action_pressed("ui_accept"):
-		get_tree().change_scene_to_file('res://Scenes/stages/dispute_stage.tscn')
-	elif event.is_action_pressed("dpad"):
+#	if event.is_action_pressed("ui_accept"):
+#		$clickaudio.play()
+#		get_tree().change_scene_to_file('res://Scenes/stages/dispute_stage.tscn')
+	if event.is_action_pressed("dpad"):
+		$clickaudio.play()
 		get_tree().change_scene_to_file("res://Scenes/cards/cardviewer.tscn")
 
 func _on_area_2d_area_entered(_area: Area2D) -> void:
@@ -22,8 +24,10 @@ func _ready() -> void:
 
 
 func _on_npc_interacted(npc: NPC) -> void:
+	$clickaudio.play()
 	if npc.npc_data:
-		get_tree().change_scene_to_file(npc.npc_data.dispute_scene)
+		if npc.npc_data.threshold <= Global.disputes_won.size():
+			get_tree().change_scene_to_file(npc.npc_data.dispute_scene)
 	#var player := get_tree().get_first_node_in_group("player")
 	#if player and player.has_method("start_interaction"):
 	#	player.start_interaction()

@@ -1,5 +1,7 @@
 extends Node
 
+var disputes_won: Array[String] = []
+
 var hug_card_scene: PackedScene = preload("res://Scenes/cards/HugCard.tscn")
 var bribe_card_scene: PackedScene = preload("res://Scenes/cards/BribeCard.tscn")
 var roast_card_scene: PackedScene = preload("res://Scenes/cards/RoastCard.tscn")
